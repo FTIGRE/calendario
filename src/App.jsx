@@ -1,0 +1,33 @@
+import { useState } from "react";
+import Sky from "./components/Sky.jsx";
+import Calendar from "./scenes/Calendar.jsx";
+import Path from "./scenes/Path.jsx";
+
+export default function App() {
+  const [scene, setScene] = useState("calendar");
+  const [sparks, setSparks] = useState([]);
+
+  const spark = (event) => {
+    if (event.target.closest("button")) return;
+    const id = crypto.randomUUID();
+    setSparks((list) => [...list.slice(-18), { id, x: event.clientX, y: event.clientY }]);
+    setTimeout(() => {
+      setSparks((list) => list.filter((item) => item.id !== id));
+    }, 700);
+  };
+
+  return (
+    <div className="app" onClick={spark}>
+      <Sky />
+      {sparks.map((item) => (
+        <span key={item.id} className="spark" style={{ left: item.x - 4, top: item.y - 4 }} />
+      ))}
+      <div style={{ width: "min(920px, 100%)" }}>
+        {scene === "calendar" && (
+          <Calendar onOpen={(box) => setScene(box.scene)} />
+        )}
+        {scene === "path" && <Path onBack={() => setScene("calendar")} />}
+      </div>
+    </div>
+  );
+}

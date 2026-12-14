@@ -1,0 +1,50 @@
+import { useState } from "react";
+import { site } from "../config";
+import { boxState, boxes, formatDate, localDateKey } from "../calendar";
+
+export default function Calendar({ onOpen }) {
+  const today = localDateKey();
+  const [note, setNote] = useState("Hoy solo hay una cajita lista. Las otras esperan su día.");
+
+  const open = (box) => {
+    const state = boxState(box, today);
+    if (state === "open") {
+      onOpen(box);
+      return;
+    }
+    if (state === "future") {
+      setNote(`Esta se abre el ${formatDate(box.date)}. Todavía no.`);
+      return;
+    }
+    setNote(`El ${formatDate(box.date)} ya llegó, pero esta cajita todavía la estoy preparando.`);
+  };
+
+  return (
+    <section className="panel">
+      <p className="eyebrow">calendario</p>
+      <h1>Una cajita por día, {site.herName}.</h1>
+      <p className="lead">
+        Cada puerta mira la fecha. Si el día no ha llegado, no se abre. Hoy
+        puedes entrar en la que ya dejé escrita.
+      </p>
+      <div className="doors">
+        {boxes.map((box) => {
+          const state = boxState(box, today);
+          return (
+            <button
+              key={box.id}
+              className={`door ${state}`}
+              onClick={() => open(box)}
+            >
+              <span className="door-day">{Number(box.date.slice(-2))}</span>
+              <span className="door-state">
+                {state === "open" ? "Abrir" : state === "future" ? "Cerrada" : "Pronto"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="hint">{note}</p>
+    </section>
+  );
+}

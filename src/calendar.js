@@ -1,0 +1,65 @@
+const months = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+
+export function localDateKey(date = new Date()) {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+export function formatDate(iso) {
+  const [, month, day] = iso.split("-");
+  return `${Number(day)} de ${months[Number(month) - 1]}`;
+}
+
+export function boxState(box, today = localDateKey()) {
+  if (today < box.date) return "future";
+  if (!box.ready) return "pending";
+  return "open";
+}
+
+function day(iso) {
+  return Number(iso.slice(-2));
+}
+
+const later = [
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19",
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+];
+
+export const boxes = [
+  {
+    id: "camino",
+    date: "2026-12-14",
+    title: "El camino",
+    scene: "path",
+    ready: true,
+  },
+  ...later.map((date) => ({
+    id: `dia-${day(date)}`,
+    date,
+    title: `${day(date)} de diciembre`,
+    scene: null,
+    ready: false,
+  })),
+];
