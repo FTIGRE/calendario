@@ -28,6 +28,6 @@ export const noticed = [
   {
     id: "camino",
     place: "Tu camino",
-    text: "Me importa cómo te va, de verdad. Si avanzas, si pausas, si dudas: quiero estar cerca de tu progreso, no solo de la foto final.",
+    text: "Me importa cómo te va, de verdad. Si avanzas, si pausas, si dudas: me importa el camino entero, no solo la foto final.",
   },
 ];
