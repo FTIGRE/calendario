@@ -4,7 +4,7 @@ import { boxState, boxes, formatDate, localDateKey } from "../calendar";
 
 export default function Calendar({ onOpen }) {
   const today = localDateKey();
-  const [note, setNote] = useState("Hoy solo hay una cajita lista. Las otras esperan su día.");
+  const [note, setNote] = useState("Hay cajitas listas para abrir. Las demás esperan su día.");
 
   const open = (box) => {
     const state = boxState(box, today);
@@ -25,7 +25,7 @@ export default function Calendar({ onOpen }) {
       <h1>Una cajita por día, {site.herName}.</h1>
       <p className="lead">
         Cada puerta mira la fecha. Si el día no ha llegado, no se abre. Hoy
-        puedes entrar en la que ya dejé escrita.
+        puedes entrar en las que ya dejé escritas.
       </p>
       <div className="doors">
         {boxes.map((box) => {

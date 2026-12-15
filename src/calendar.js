@@ -35,7 +35,6 @@ function day(iso) {
 }
 
 const later = [
-  "2026-12-15",
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
@@ -53,6 +52,13 @@ export const boxes = [
     date: "2026-12-14",
     title: "El camino",
     scene: "path",
+    ready: true,
+  },
+  {
+    id: "orgullo",
+    date: "2026-12-15",
+    title: "Estoy orgulloso",
+    scene: "pride",
     ready: true,
   },
   ...later.map((date) => ({
