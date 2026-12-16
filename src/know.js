@@ -4,7 +4,6 @@ export const intro = {
   cta: "Empezar",
 };
 
-// Borrador: cambia prompt, options y reactions por pares reales de ella.
 // `lean` = la opción que tú crees que elegiría (sirve para el tono de la reacción).
 export const themes = [
   {
@@ -112,123 +111,12 @@ export const themes = [
     ],
     reactions: {
       romanticas:
-        "Románticas, claro. Aunque haces el esfuerzo de meterte en otros géneros por mí… y eso también te delata: eres de las que cuidan el rato juntas.",
+        "Románticas, claro. Aunque haces el esfuerzo de meterte en otros géneros por mí… y eso también te delata: eres de las que cuidan el rato juntos.",
       miedo:
         "¿Miedo? Hoy te veo valiente. Sé que lo intentas por mí, pero tu zona segura —y tu sonrisa fácil— siguen siendo las románticas.",
     },
   },
-  {
-    id: "risa",
-    place: "Tu risa",
-    prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
-    lean: "tonto",
-    options: [
-      {
-        id: "tonto",
-        label: "Un chiste tonto de la nada",
-      },
-      {
-        id: "historia",
-        label: "Una anécdota absurda del día",
-      },
-    ],
-    reactions: {
-      tonto:
-        "Sabía que ibas a eso. Te conozco: a veces lo más tonto te desarma más que cualquier historia elaborada. Esa risa rápida… esa.",
-      historia:
-        "Hoy te saliste un poco del libreto, y también me gusta. Cuando eliges la anécdota, es porque quieres remarla un rato. Te vi venir igual.",
-    },
-  },
-  {
-    id: "cansancio",
-    place: "Un día pesado",
-    prompt: "Cuando el día te deja sin ganas, ¿qué pides primero?",
-    lean: "silencio",
-    options: [
-      {
-        id: "silencio",
-        label: "Silencio cerca, sin arreglar nada",
-      },
-      {
-        id: "desahogo",
-        label: "Contarlo todo de una vez",
-      },
-    ],
-    reactions: {
-      silencio:
-        "Exacto. No siempre quieres soluciones: quieres que el ruido baje. Yo ya iba a quedarme callado a tu lado.",
-      desahogo:
-        "A veces sí necesitas vaciarlo todo, y está bien. Aunque hoy hayas elegido esto, yo sé que también hay días en los que el silencio te cuida más.",
-    },
-  },
-  {
-    id: "carino",
-    place: "Cómo te llega el cariño",
-    prompt: "Qué te llega más hondo, sin teatro:",
-    lean: "detalle",
-    options: [
-      {
-        id: "detalle",
-        label: "Un detalle chiquito que alguien notó",
-      },
-      {
-        id: "palabras",
-        label: "Que te lo digan claro, con palabras",
-      },
-    ],
-    reactions: {
-      detalle:
-        "Te conozco ahí: un gesto mínimo te llega más lejos que un discurso. Por eso guardo los detalles —porque a ti te importan de verdad.",
-      palabras:
-        "También te gustan las palabras cuando vienen limpias. Hoy elegiste eso, y está bien: a veces necesitas oírlo dicho, no solo insinuado.",
-    },
-  },
-  {
-    id: "fuerza",
-    place: "Cuando cuesta",
-    prompt: "Si algo se pone cuesta arriba, ¿qué sueles hacer primero?",
-    lean: "seguir",
-    options: [
-      {
-        id: "seguir",
-        label: "Seguir a tu ritmo, aunque sea despacio",
-      },
-      {
-        id: "pausar",
-        label: "Parar, respirar y después volver",
-      },
-    ],
-    reactions: {
-      seguir:
-        "Esa eres tú: no desapareces. Avanzas a tu manera. Me orgullece esa constancia sin teatro.",
-      pausar:
-        "Parar también es fuerza, loquita. Si hoy elegiste pausa, confío en que vuelves —porque te conozco así también.",
-    },
-  },
-  {
-    id: "nosotros",
-    place: "Entre nosotros",
-    prompt: "Qué prefieres cuando pensamos en “nosotros”:",
-    lean: "ordinario",
-    options: [
-      {
-        id: "ordinario",
-        label: "Lo ordinario bien hecho (un rato simple)",
-      },
-      {
-        id: "especial",
-        label: "Un plan especial que se note",
-      },
-    ],
-    reactions: {
-      ordinario:
-        "Lo sabía. Contigo lo grande casi siempre está en lo simple: el rato, la conversación, quedarse. Eso también es elegirte.",
-      especial:
-        "Hoy pediste que se note, y te escucho. Aunque yo sé que tu mapa íntimo también se llena de lo cotidiano.",
-    },
-  },
 ];
-
 
 export const closing = {
   title: "El claro",
