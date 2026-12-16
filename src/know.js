@@ -23,9 +23,9 @@ export const themes = [
     ],
     reactions: {
       coca:
-        "La sabía. Coca-Cola: la que no puede faltar en un encebollado. Contigo eso no es discusión, es tradición.",
+        "La sabía. Coca-Cola: la que no puede faltar en un encebollado. Esta era fácil.",
       pepsi:
-        "¿Pepsi? Hoy te saliste del libreto, loquita. Igual te conozco: en un encebollado de verdad la que no puede faltar sigue siendo la otra.",
+        "¿Pepsi? Igual te conozco, en un encebollado de verdad la que no puede faltar sigue siendo un Coquita.",
     },
   },
   {
@@ -45,9 +45,9 @@ export const themes = [
     ],
     reactions: {
       guatita:
-        "Obvio. Guatita: de tus comidas favoritas. Si aparece en la mesa, ya sé que el día mejora.",
+        "Obvio. Guatita, de tus comidas favoritas. Podrías comerte una olla entera.",
       higado:
-        "¿Hígado? Eso no eres tú. Tú lo odias, loquita. La que te enamora el plato es la guatita.",
+        "¿Hígado? Esto es imposibol.",
     },
   },
   {
@@ -67,9 +67,9 @@ export const themes = [
     ],
     reactions: {
       verde:
-        "Te vi venir. Verde, en cualquiera de sus formas: empanada, patacones, lo que sea. Si es verde, ya va contigo.",
+        "Era obvio. Verde, en cualquiera de sus formas, si es verde, ya va contigo.",
       maduro:
-        "¿Maduro? Hoy te saliste del libreto. Contigo el que manda es el verde: empanada, patacones… esa familia entera.",
+        "¿Maduro? Contigo el que manda es el verde.",
     },
   },
   {
@@ -89,9 +89,9 @@ export const themes = [
     ],
     reactions: {
       playa:
-        "Esta era difícil, lo sé. Pero ahora mismo la playa es lo mejor para ti: aire, agua, sol, bajarle al ruido. Te leí bien.",
+        "Ahora mismo la playa es lo mejor para ti: aire, agua, sol, bajarle al ruido. Te leí bien.",
       montana:
-        "Montaña también te queda, y por eso esta era difícil. Aun así, ahora mismo lo que más te sienta es la playa.",
+        "Montaña también te queda, pero aun así, ahora mismo lo que más necesitas es la playa.",
     },
   },
   {
@@ -111,14 +111,14 @@ export const themes = [
     ],
     reactions: {
       romanticas:
-        "Románticas, claro. Aunque haces el esfuerzo de meterte en otros géneros por mí… y eso también te delata: eres de las que cuidan el rato juntos.",
+        "Románticas, claro. Aunque haces el esfuerzo de meterte en otros géneros por mí…",
       miedo:
-        "¿Miedo? Hoy te veo valiente. Sé que lo intentas por mí, pero tu zona segura —y tu sonrisa fácil— siguen siendo las románticas.",
+        "¿Miedo? Hmm no lo creo.",
     },
   },
 ];
 
 export const closing = {
   title: "El claro",
-  text: "Gracias por jugarlo sola. No era un examen: era una forma de decirte que te presto atención en lo concreto. No tienes que responderme ahora. — yo",
+  text: "Gracias por jugarlo. No era un examen: era una forma de decirte que te presto atención en lo concreto y planeo aprender mucho más sobre ti.",
 };
