@@ -30,6 +30,28 @@ export const themes = [
     },
   },
   {
+    id: "comida",
+    place: "Comida",
+    prompt: "Si te toca elegir, ¿qué gana?",
+    lean: "guatita",
+    options: [
+      {
+        id: "higado",
+        label: "Hígado",
+      },
+      {
+        id: "guatita",
+        label: "Guatita",
+      },
+    ],
+    reactions: {
+      guatita:
+        "Obvio. Guatita: de tus comidas favoritas. Si aparece en la mesa, ya sé que el día mejora.",
+      higado:
+        "¿Hígado? Eso no eres tú. Tú lo odias, loquita. La que te enamora el plato es la guatita.",
+    },
+  },
+  {
     id: "risa",
     place: "Tu risa",
     prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
