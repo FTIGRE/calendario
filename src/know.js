@@ -96,6 +96,28 @@ export const themes = [
     },
   },
   {
+    id: "peliculas",
+    place: "Películas",
+    prompt: "Noche de peli: ¿miedo o románticas?",
+    lean: "romanticas",
+    options: [
+      {
+        id: "miedo",
+        label: "De miedo",
+      },
+      {
+        id: "romanticas",
+        label: "Románticas",
+      },
+    ],
+    reactions: {
+      romanticas:
+        "Románticas, claro. Aunque haces el esfuerzo de meterte en otros géneros por mí… y eso también te delata: eres de las que cuidan el rato juntas.",
+      miedo:
+        "¿Miedo? Hoy te veo valiente. Sé que lo intentas por mí, pero tu zona segura —y tu sonrisa fácil— siguen siendo las románticas.",
+    },
+  },
+  {
     id: "risa",
     place: "Tu risa",
     prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
