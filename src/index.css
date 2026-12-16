@@ -275,11 +275,21 @@ h2 {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--cream);
+  transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
 }
 
 .choice:hover:not(:disabled) {
   border-color: var(--rose);
   background: rgba(212, 122, 146, 0.1);
+}
+
+.choice.selected {
+  border-color: var(--rose);
+  background: rgba(212, 122, 146, 0.14);
+}
+
+.choice.dim {
+  opacity: 0.45;
 }
 
 .choice.good {
@@ -290,6 +300,27 @@ h2 {
 .choice.bad {
   border-color: #e89aa8;
   background: rgba(232, 154, 168, 0.12);
+}
+
+.know-choices {
+  margin-top: 18px;
+}
+
+.know-speech {
+  animation: know-rise 0.45s ease;
+}
+
+.speech-tag {
+  margin-bottom: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 0.68rem;
+  color: var(--gold);
+}
+
+.know-closing {
+  margin-top: 12px;
 }
 
 .hint {

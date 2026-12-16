@@ -1,50 +1,127 @@
 export const intro = {
   title: "Lo que ya sé de ti",
-  lead: "Esto no es un camino en fila. Es un mapa. Ábrelo sola, elige la isla que te llame y léela a tu ritmo. No hay orden correcto.",
-  cta: "Ver el mapa",
+  lead: "Hoy no hay camino ni carta. Hay temas. En cada uno te dejo escoger entre una cosa u otra… sabiendo bastante bien hacia dónde te vas a inclinar. Lee sola, sin prisa.",
+  cta: "Empezar",
 };
 
-// Borrador: cambia label/hint/text por detalles concretos de ella.
-export const islands = [
-  {
-    id: "voz",
-    label: "Tu voz",
-    hint: "cómo cuentas las cosas",
-    text: "Cuando cuentas algo, se te nota en la voz si te importa de verdad. No hace falta que lo digas con mayúsculas: yo ya lo escucho en cómo lo cuentas.",
-  },
+// Borrador: cambia prompt, options y reactions por pares reales de ella.
+// `lean` = la opción que tú crees que elegiría (sirve para el tono de la reacción).
+export const themes = [
   {
     id: "risa",
-    label: "Tu risa",
-    hint: "la que no se fuerza",
-    text: "Hay una risa tuya que aparece cuando algo te toma por sorpresa. Esa. La busco sin querer, porque con ella se te ilumina la cara entera.",
+    place: "Tu risa",
+    prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
+    lean: "tonto",
+    options: [
+      {
+        id: "tonto",
+        label: "Un chiste tonto de la nada",
+      },
+      {
+        id: "historia",
+        label: "Una anécdota absurda del día",
+      },
+    ],
+    reactions: {
+      tonto:
+        "Sabía que ibas a eso. Te conozco: a veces lo más tonto te desarma más que cualquier historia elaborada. Esa risa rápida… esa.",
+      historia:
+        "Hoy te saliste un poco del libreto, y también me gusta. Cuando eliges la anécdota, es porque quieres remarla un rato. Te vi venir igual.",
+
+    },
   },
   {
     id: "cansancio",
-    label: "Tus días flojos",
-    hint: "cuando pides menos ruido",
-    text: "También te conozco en los días flojos: cuando hablas menos, cuando necesitas silencio, cuando no quieres que te “arreglen” nada. Ahí también estás tú, y yo también te veo.",
+    place: "Un día pesado",
+    prompt: "Cuando el día te deja sin ganas, ¿qué pides primero?",
+    lean: "silencio",
+    options: [
+      {
+        id: "silencio",
+        label: "Silencio cerca, sin arreglar nada",
+      },
+      {
+        id: "desahogo",
+        label: "Contarlo todo de una vez",
+      },
+    ],
+    reactions: {
+      silencio:
+        "Exacto. No siempre quieres soluciones: quieres que el ruido baje. Yo ya iba a quedarme callado a tu lado.",
+      desahogo:
+        "A veces sí necesitas vaciarlo todo, y está bien. Aunque hoy hayas elegido esto, yo sé que también hay días en los que el silencio te cuida más.",
+    },
   },
   {
-    id: "cuidado",
-    label: "Tu cuidado",
-    hint: "gestos, no discursos",
-    text: "Se te nota el cuidado en gestos chiquitos, no en discursos. En preguntar, en acordarte, en quedarte cerca. Eso de ti me desarma.",
+    id: "carino",
+    place: "Cómo te llega el cariño",
+    prompt: "Qué te llega más hondo, sin teatro:",
+    lean: "detalle",
+    options: [
+      {
+        id: "detalle",
+        label: "Un detalle chiquito que alguien notó",
+      },
+      {
+        id: "palabras",
+        label: "Que te lo digan claro, con palabras",
+      },
+    ],
+    reactions: {
+      detalle:
+        "Te conozco ahí: un gesto mínimo te llega más lejos que un discurso. Por eso guardo los detalles —porque a ti te importan de verdad.",
+      palabras:
+        "También te gustan las palabras cuando vienen limpias. Hoy elegiste eso, y está bien: a veces necesitas oírlo dicho, no solo insinuado.",
+    },
   },
   {
     id: "fuerza",
-    label: "Tu forma de seguir",
-    hint: "sin teatro",
-    text: "No eres de rendirte en silencio y desaparecer. Aunque te cueste, vuelves. Ese modo tuyo de seguir —a tu ritmo, sin teatro— es una de las cosas que más respeto de ti.",
+    place: "Cuando cuesta",
+    prompt: "Si algo se pone cuesta arriba, ¿qué sueles hacer primero?",
+    lean: "seguir",
+    options: [
+      {
+        id: "seguir",
+        label: "Seguir a tu ritmo, aunque sea despacio",
+      },
+      {
+        id: "pausar",
+        label: "Parar, respirar y después volver",
+      },
+    ],
+    reactions: {
+      seguir:
+        "Esa eres tú: no desapareces. Avanzas a tu manera. Me orgullece esa constancia sin teatro.",
+      pausar:
+        "Parar también es fuerza, loquita. Si hoy elegiste pausa, confío en que vuelves —porque te conozco así también.",
+    },
   },
   {
-    id: "mira",
-    label: "Cuando no miras",
-    hint: "la versión tranquila",
-    text: "Hay momentos en los que estás pensando en otra cosa y se te suaviza la cara. Ahí también te miro. No para interrumpirte: para guardarme esa versión tranquila de ti.",
+    id: "nosotros",
+    place: "Entre nosotros",
+    prompt: "Qué prefieres cuando pensamos en “nosotros”:",
+    lean: "ordinario",
+    options: [
+      {
+        id: "ordinario",
+        label: "Lo ordinario bien hecho (un rato simple)",
+      },
+      {
+        id: "especial",
+        label: "Un plan especial que se note",
+      },
+    ],
+    reactions: {
+      ordinario:
+        "Lo sabía. Contigo lo grande casi siempre está en lo simple: el rato, la conversación, quedarse. Eso también es elegirte.",
+      especial:
+        "Hoy pediste que se note, y te escucho. Aunque yo sé que tu mapa íntimo también se llena de lo cotidiano.",
+    },
   },
 ];
 
+
 export const closing = {
   title: "El claro",
-  text: "Gracias por recorrerlo sola. No tienes que responderme ahora ni “devolver” nada. Solo quería que sepas: te conozco en lo concreto, y eso me importa.",
+  text: "Gracias por jugarlo sola. No era un examen: era una forma de decirte que te presto atención en lo concreto. No tienes que responderme ahora. — yo",
 };
