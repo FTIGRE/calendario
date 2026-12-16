@@ -74,9 +74,6 @@ export default function Know({ onBack }) {
 
   return (
     <section className="panel">
-      <p className="eyebrow">
-        tema {index + 1} de {themes.length} · {theme.place}
-      </p>
       <Progress step={index} total={themes.length} />
       <h1>{theme.place}</h1>
       <p className="lead">{theme.prompt}</p>
