@@ -74,6 +74,28 @@ export const themes = [
     },
   },
   {
+    id: "lugar",
+    place: "Lugar",
+    prompt: "Si mañana pudieras escaparte, ¿montaña o playa?",
+    lean: "playa",
+    options: [
+      {
+        id: "montana",
+        label: "Montaña",
+      },
+      {
+        id: "playa",
+        label: "Playa",
+      },
+    ],
+    reactions: {
+      playa:
+        "Esta era difícil, lo sé. Pero ahora mismo la playa es lo mejor para ti: aire, agua, sol, bajarle al ruido. Te leí bien.",
+      montana:
+        "Montaña también te queda, y por eso esta era difícil. Aun así, ahora mismo lo que más te sienta es la playa.",
+    },
+  },
+  {
     id: "risa",
     place: "Tu risa",
     prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
