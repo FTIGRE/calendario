@@ -52,6 +52,28 @@ export const themes = [
     },
   },
   {
+    id: "platano",
+    place: "Plátano",
+    prompt: "¿Verde o maduro?",
+    lean: "verde",
+    options: [
+      {
+        id: "verde",
+        label: "Verde",
+      },
+      {
+        id: "maduro",
+        label: "Maduro",
+      },
+    ],
+    reactions: {
+      verde:
+        "Te vi venir. Verde, en cualquiera de sus formas: empanada, patacones, lo que sea. Si es verde, ya va contigo.",
+      maduro:
+        "¿Maduro? Hoy te saliste del libreto. Contigo el que manda es el verde: empanada, patacones… esa familia entera.",
+    },
+  },
+  {
     id: "risa",
     place: "Tu risa",
     prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
