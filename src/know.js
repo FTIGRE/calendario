@@ -8,6 +8,28 @@ export const intro = {
 // `lean` = la opción que tú crees que elegiría (sirve para el tono de la reacción).
 export const themes = [
   {
+    id: "bebida",
+    place: "Bebida",
+    prompt: "Si tienes que elegir, ¿cuál es?",
+    lean: "coca",
+    options: [
+      {
+        id: "coca",
+        label: "Coca-Cola",
+      },
+      {
+        id: "pepsi",
+        label: "Pepsi",
+      },
+    ],
+    reactions: {
+      coca:
+        "La sabía. Coca-Cola: la que no puede faltar en un encebollado. Contigo eso no es discusión, es tradición.",
+      pepsi:
+        "¿Pepsi? Hoy te saliste del libreto, loquita. Igual te conozco: en un encebollado de verdad la que no puede faltar sigue siendo la otra.",
+    },
+  },
+  {
     id: "risa",
     place: "Tu risa",
     prompt: "Si hoy necesitas reírte de verdad, ¿qué gana?",
@@ -27,7 +49,6 @@ export const themes = [
         "Sabía que ibas a eso. Te conozco: a veces lo más tonto te desarma más que cualquier historia elaborada. Esa risa rápida… esa.",
       historia:
         "Hoy te saliste un poco del libreto, y también me gusta. Cuando eliges la anécdota, es porque quieres remarla un rato. Te vi venir igual.",
-
     },
   },
   {
