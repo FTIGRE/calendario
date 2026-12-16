@@ -1,70 +1,99 @@
 import { useState } from "react";
-import { intro, stops } from "../know";
+import Progress from "../components/Progress.jsx";
+import { closing, intro, islands } from "../know";
 
 export default function Know({ onBack }) {
-  const [index, setIndex] = useState(0);
-  const [reading, setReading] = useState(0);
-  const stop = stops[reading];
-  const atEnd = index === stops.length - 1;
+  const [started, setStarted] = useState(false);
+  const [visited, setVisited] = useState(() => new Set());
+  const [selected, setSelected] = useState(null);
 
-  const go = (next) => {
-    if (next > index || next < 0) return;
-    setReading(next);
+  const current = islands.find((item) => item.id === selected) ?? null;
+  const doneCount = visited.size;
+  const allDone = doneCount === islands.length;
+
+  const openIsland = (id) => {
+    setSelected(id);
+    setVisited((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
   };
 
-  const forward = () => {
-    if (atEnd) return;
-    const next = index + 1;
-    setIndex(next);
-    setReading(next);
+  const reset = () => {
+    setVisited(new Set());
+    setSelected(null);
+    setStarted(false);
   };
+
+  if (!started) {
+    return (
+      <section className="panel">
+        <p className="eyebrow">16 de diciembre</p>
+        <h1>{intro.title}</h1>
+        <p className="lead">{intro.lead}</p>
+        <div className="row">
+          <button className="btn btn-primary" onClick={() => setStarted(true)}>
+            {intro.cta}
+          </button>
+          <button className="btn btn-ghost" onClick={onBack}>
+            Volver al calendario
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="panel">
-      <p className="eyebrow">
-        marca {reading + 1} de {stops.length}
-      </p>
+      <p className="eyebrow">mapa · {doneCount} de {islands.length}</p>
       <h1>{intro.title}</h1>
-      <p className="lead">{intro.lead}</p>
-      <div className="trail know-trail">
-        <ol className="stations">
-          {stops.map((item, i) => {
-            const open = i <= index;
-            const here = i === reading;
-            return (
-              <li key={item.id}>
-                <button
-                  className={`station ${open ? "open" : ""} ${here ? "here" : ""}`}
-                  disabled={!open}
-                  onClick={() => go(i)}
-                >
-                  <span className="bead" />
-                  <span>{item.place}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <article className="reading" key={stop.id}>
-          <h2>{stop.place}</h2>
-          <p>{stop.text}</p>
-        </article>
+      <p className="lead">Elige una isla. No hay ruta fija: entra donde quieras.</p>
+      <Progress step={Math.max(doneCount - 1, -1)} total={islands.length} />
+
+      <div className="map" role="list">
+        {islands.map((item) => {
+          const done = visited.has(item.id);
+          const here = selected === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="listitem"
+              className={`island ${done ? "done" : ""} ${here ? "here" : ""}`}
+              onClick={() => openIsland(item.id)}
+            >
+              <small>{done ? "ya leída" : "sin abrir"}</small>
+              <strong>{item.label}</strong>
+              <span className="island-hint">{item.hint}</span>
+            </button>
+          );
+        })}
       </div>
+
+      {current && (
+        <article className="reading know-reading" key={current.id}>
+          <h2>{current.label}</h2>
+          <p>{current.text}</p>
+        </article>
+      )}
+
+      {!current && !allDone && (
+        <p className="hint">Toca una isla para leer lo que guardé de ti.</p>
+      )}
+
+      {allDone && (
+        <article className="reading know-closing">
+          <h2>{closing.title}</h2>
+          <p>{closing.text}</p>
+        </article>
+      )}
+
       <div className="row">
-        {!atEnd && (
-          <button className="btn btn-primary" onClick={forward}>
-            Seguir el mapa
-          </button>
-        )}
-        {atEnd && reading === index && (
-          <button
-            className="btn btn-ghost"
-            onClick={() => {
-              setIndex(0);
-              setReading(0);
-            }}
-          >
-            Recorrerlo otra vez
+        {allDone && (
+          <button className="btn btn-ghost" onClick={reset}>
+            Empezar de nuevo
           </button>
         )}
         <button className="btn btn-ghost" onClick={onBack}>
