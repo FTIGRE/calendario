@@ -289,7 +289,11 @@ h2 {
 }
 
 .choice.dim {
-  opacity: 0.45;
+  opacity: 0.62;
+}
+
+.choice.dim:hover {
+  opacity: 1;
 }
 
 .choice.good {

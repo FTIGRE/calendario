@@ -14,7 +14,6 @@ export default function Know({ onBack }) {
   const choseLean = picked === theme.lean;
 
   const choose = (optionId) => {
-    if (picked) return;
     setPicked(optionId);
   };
 
@@ -92,7 +91,7 @@ export default function Know({ onBack }) {
               key={option.id}
               type="button"
               className={`choice ${selected ? "selected" : ""} ${other ? "dim" : ""} ${matched ? "good" : ""}`}
-              disabled={Boolean(picked)}
+              aria-pressed={selected}
               onClick={() => choose(option.id)}
             >
               {option.label}
@@ -113,6 +112,9 @@ export default function Know({ onBack }) {
       )}
 
       {!picked && <p className="hint">Elige una. No hay respuesta mala.</p>}
+      {picked && (
+        <p className="hint">También puedes tocar la otra para leer lo que decía.</p>
+      )}
 
       <div className="row">
         {picked && (
