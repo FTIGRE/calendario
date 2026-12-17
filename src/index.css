@@ -793,7 +793,7 @@ h2 {
   transform: translate(-50%, -50%);
   background: #fff7ee;
   box-shadow: 0 0 10px rgba(255, 247, 238, 0.55);
-  animation: twinkle 3.2s ease-in-out infinite;
+  animation: sky-twinkle 3.2s ease-in-out infinite;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -858,6 +858,18 @@ h2 {
   }
   75% {
     transform: translate(calc(-50% + 5px), -50%);
+  }
+}
+
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
   }
 }
 
