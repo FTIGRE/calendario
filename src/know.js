@@ -25,7 +25,7 @@ export const themes = [
       coca:
         "La sabía. Coca-Cola: la que no puede faltar en un encebollado. Esta era fácil.",
       pepsi:
-        "¿Pepsi? Igual te conozco, en un encebollado de verdad la que no puede faltar sigue siendo un Coquita.",
+        "¿Pepsi? Igual te conozco, en un encebollado de verdad la que no puede faltar sigue siendo una Coquita.",
     },
   },
   {
