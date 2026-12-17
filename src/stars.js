@@ -1,10 +1,10 @@
 export const intro = {
   title: "Tu estrella",
-  lead: "Hoy no hay pistas. Toca las estrellas que quieras: casi todas van a decirte “esta no es”… pero cada una trae algo que necesitaba decirte. Una sí es la tuya.",
+  lead: "Hoy no hay pistas. Toca las estrellas que quieras: cada una trae algo que necesitaba decirte. La última que abras —la que sea— abre el mensaje final.",
   cta: "Mirar el cielo",
 };
 
-// Borrador: frases se pueden afinar. `home: true` = la estrella final.
+// Borrador: frases se pueden afinar.
 export const stars = [
   {
     id: "orgullo",
@@ -47,15 +47,19 @@ export const stars = [
     text: "Esta no es, pero gracias por elegirme en lo cotidiano. No solo en los días bonitos.",
   },
   {
-    id: "home",
+    id: "cerca",
     x: 58,
     y: 42,
     size: "lg",
-    home: true,
-    tag: "esta sí",
-    text: "Esta sí. Entre todas, la tuya. No porque brille más: porque cuando la busco, sé que eres tú.",
+    tag: "esta no es",
+    text: "Esta no es, pero aunque estemos lejos me sigues quedando cerca. En lo que pienso y en lo que cuido.",
   },
 ];
+
+export const finale = {
+  tag: "esta sí",
+  text: "Esta sí: la última. No porque brille más, sino porque ya leíste las otras. Gracias por recorrerlas. Aquí estabas todo el tiempo.",
+};
 
 export const treasure = {
   title: "La encontré",

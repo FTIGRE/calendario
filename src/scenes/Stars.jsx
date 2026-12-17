@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { intro, stars, treasure } from "../stars";
+import { finale, intro, stars, treasure } from "../stars";
 
 const dustSeed = [
   [6, 12], [14, 48], [9, 78], [22, 18], [28, 66], [35, 8], [38, 42],
@@ -13,6 +13,7 @@ export default function Stars({ onBack }) {
   const [started, setStarted] = useState(false);
   const [visited, setVisited] = useState(() => new Set());
   const [activeId, setActiveId] = useState(null);
+  const [finaleId, setFinaleId] = useState(null);
   const [finished, setFinished] = useState(false);
 
   const dust = useMemo(
@@ -29,23 +30,33 @@ export default function Stars({ onBack }) {
   );
 
   const active = stars.find((star) => star.id === activeId) ?? null;
-  const foundHome = visited.has("home") || Boolean(active?.home);
+  const showingFinale = Boolean(finaleId && activeId === finaleId);
   const heard = visited.size;
+  const remaining = stars.length - heard;
 
   const pick = (star) => {
+    const isNew = !visited.has(star.id);
+    const completes = isNew && visited.size === stars.length - 1;
+
     setActiveId(star.id);
-    setVisited((prev) => {
-      if (prev.has(star.id)) return prev;
-      const next = new Set(prev);
-      next.add(star.id);
-      return next;
-    });
+    if (completes) {
+      setFinaleId(star.id);
+    }
+
+    if (isNew) {
+      setVisited((prev) => {
+        const next = new Set(prev);
+        next.add(star.id);
+        return next;
+      });
+    }
   };
 
   const reset = () => {
     setStarted(false);
     setVisited(new Set());
     setActiveId(null);
+    setFinaleId(null);
     setFinished(false);
   };
 
@@ -91,7 +102,7 @@ export default function Stars({ onBack }) {
     <section className="panel">
       <h1>{intro.title}</h1>
       <p className="lead star-clue">
-        Toca las que quieras. No hay orden: cada una tiene algo distinto.
+        Toca las que quieras. La última que te falte —la que sea— abre el final.
       </p>
 
       <div className="starfield" role="group" aria-label="Cielo de estrellas">
@@ -117,12 +128,12 @@ export default function Stars({ onBack }) {
         {stars.map((star) => {
           const selected = activeId === star.id;
           const heardStar = visited.has(star.id);
-          const isHome = Boolean(star.home);
+          const isFinaleStar = finaleId === star.id;
           return (
             <button
               key={star.id}
               type="button"
-              className={`sky-star size-${star.size} ${heardStar ? "heard" : ""} ${selected ? "selected" : ""} ${selected && isHome ? "won" : ""}`}
+              className={`sky-star size-${star.size} ${heardStar ? "heard" : ""} ${selected ? "selected" : ""} ${selected && isFinaleStar ? "won" : ""}`}
               style={{ left: `${star.x}%`, top: `${star.y}%` }}
               aria-label={heardStar ? "Estrella ya escuchada" : "Estrella"}
               aria-pressed={selected}
@@ -138,23 +149,34 @@ export default function Stars({ onBack }) {
 
       {!active && (
         <p className="hint">
-          Empieza por cualquiera. Llevas {heard} de {stars.length} escuchadas.
+          Empieza por cualquiera. Te faltan {remaining} por escuchar.
         </p>
       )}
 
-      {active && (
+      {active && !showingFinale && (
         <div className="speech know-speech" key={active.id}>
           <p className="speech-tag">{active.tag}</p>
           <p>{active.text}</p>
         </div>
       )}
 
-      {active && !active.home && (
-        <p className="hint">Puedes tocar otra. Llevas {heard} de {stars.length}.</p>
+      {showingFinale && (
+        <div className="speech know-speech" key="finale">
+          <p className="speech-tag">{finale.tag}</p>
+          <p>{finale.text}</p>
+        </div>
+      )}
+
+      {active && !showingFinale && (
+        <p className="hint">
+          {remaining > 0
+            ? `Puedes tocar otra. Te faltan ${remaining}.`
+            : "Ya las escuchaste todas."}
+        </p>
       )}
 
       <div className="row">
-        {foundHome && active?.home && (
+        {showingFinale && (
           <button className="btn btn-primary" onClick={() => setFinished(true)}>
             Ver el mensaje
           </button>
