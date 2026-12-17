@@ -957,6 +957,19 @@ h2 {
   transform: translate(-50%, -50%) scale(1.28);
 }
 
+.sky-star.heard .sky-star-core {
+  background: linear-gradient(180deg, #f3d0da, #e8b7c4);
+  box-shadow:
+    0 0 12px rgba(212, 122, 146, 0.55),
+    0 0 22px rgba(212, 122, 146, 0.22);
+}
+
+.sky-star.selected .sky-star-core {
+  box-shadow:
+    0 0 16px rgba(255, 247, 238, 0.9),
+    0 0 28px rgba(212, 122, 146, 0.45);
+}
+
 .sky-star.won .sky-star-core {
   background: linear-gradient(180deg, #f0c2ce, var(--rose));
   box-shadow:

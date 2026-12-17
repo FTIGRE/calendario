@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import Progress from "../components/Progress.jsx";
-import { intro, rounds, treasure } from "../stars";
+import { intro, stars, treasure } from "../stars";
 
 const dustSeed = [
   [6, 12], [14, 48], [9, 78], [22, 18], [28, 66], [35, 8], [38, 42],
@@ -12,9 +11,8 @@ const dustSeed = [
 
 export default function Stars({ onBack }) {
   const [started, setStarted] = useState(false);
-  const [index, setIndex] = useState(0);
-  const [status, setStatus] = useState("idle"); // idle | miss | hit
-  const [picked, setPicked] = useState(null);
+  const [visited, setVisited] = useState(() => new Set());
+  const [activeId, setActiveId] = useState(null);
   const [finished, setFinished] = useState(false);
 
   const dust = useMemo(
@@ -30,35 +28,24 @@ export default function Stars({ onBack }) {
     []
   );
 
-  const round = rounds[index];
-  const atLast = index === rounds.length - 1;
+  const active = stars.find((star) => star.id === activeId) ?? null;
+  const foundHome = visited.has("home") || Boolean(active?.home);
+  const heard = visited.size;
 
   const pick = (star) => {
-    if (status === "hit") return;
-    setPicked(star.id);
-    if (star.correct) {
-      setStatus("hit");
-      return;
-    }
-    setStatus("miss");
-  };
-
-  const next = () => {
-    if (status !== "hit") return;
-    if (atLast) {
-      setFinished(true);
-      return;
-    }
-    setIndex((value) => value + 1);
-    setStatus("idle");
-    setPicked(null);
+    setActiveId(star.id);
+    setVisited((prev) => {
+      if (prev.has(star.id)) return prev;
+      const next = new Set(prev);
+      next.add(star.id);
+      return next;
+    });
   };
 
   const reset = () => {
     setStarted(false);
-    setIndex(0);
-    setStatus("idle");
-    setPicked(null);
+    setVisited(new Set());
+    setActiveId(null);
     setFinished(false);
   };
 
@@ -90,7 +77,7 @@ export default function Stars({ onBack }) {
         </article>
         <div className="row">
           <button className="btn btn-ghost" onClick={reset}>
-            Buscar otra vez
+            Recorrer el cielo otra vez
           </button>
           <button className="btn btn-ghost" onClick={onBack}>
             Volver al calendario
@@ -102,16 +89,12 @@ export default function Stars({ onBack }) {
 
   return (
     <section className="panel">
-      <Progress step={index} total={rounds.length} />
       <h1>{intro.title}</h1>
-      <p className="lead star-clue">{round.clue}</p>
+      <p className="lead star-clue">
+        Toca las que quieras. No hay orden: cada una tiene algo distinto.
+      </p>
 
-      <div
-        className="starfield"
-        role="group"
-        aria-label="Cielo de estrellas"
-        key={round.id}
-      >
+      <div className="starfield" role="group" aria-label="Cielo de estrellas">
         <div className="starfield-veil" aria-hidden="true" />
         <div className="starfield-milky" aria-hidden="true" />
         <div className="starfield-haze" aria-hidden="true" />
@@ -131,18 +114,18 @@ export default function Stars({ onBack }) {
             }}
           />
         ))}
-        {round.stars.map((star) => {
-          const selected = picked === star.id;
-          const won = status === "hit" && star.correct;
-          const failed = status === "miss" && selected;
+        {stars.map((star) => {
+          const selected = activeId === star.id;
+          const heardStar = visited.has(star.id);
+          const isHome = Boolean(star.home);
           return (
             <button
               key={star.id}
               type="button"
-              className={`sky-star size-${star.size} ${star.tone === "gold" ? "gold" : ""} ${won ? "won" : ""} ${failed ? "missed" : ""}`}
+              className={`sky-star size-${star.size} ${heardStar ? "heard" : ""} ${selected ? "selected" : ""} ${selected && isHome ? "won" : ""}`}
               style={{ left: `${star.x}%`, top: `${star.y}%` }}
-              aria-label={star.correct ? "Estrella sospechosa" : "Estrella"}
-              disabled={status === "hit"}
+              aria-label={heardStar ? "Estrella ya escuchada" : "Estrella"}
+              aria-pressed={selected}
               onClick={() => pick(star)}
             >
               <span className="sky-star-core" />
@@ -153,21 +136,27 @@ export default function Stars({ onBack }) {
         <div className="starfield-horizon" aria-hidden="true" />
       </div>
 
-      {status === "idle" && (
-        <p className="hint">Toca la que creas que es. Si fallas, puedes intentar de nuevo.</p>
+      {!active && (
+        <p className="hint">
+          Empieza por cualquiera. Llevas {heard} de {stars.length} escuchadas.
+        </p>
       )}
-      {status === "miss" && <p className="hint star-miss">{round.miss}</p>}
-      {status === "hit" && (
-        <div className="speech know-speech">
-          <p className="speech-tag">la encontraste</p>
-          <p>{round.hit}</p>
+
+      {active && (
+        <div className="speech know-speech" key={active.id}>
+          <p className="speech-tag">{active.tag}</p>
+          <p>{active.text}</p>
         </div>
       )}
 
+      {active && !active.home && (
+        <p className="hint">Puedes tocar otra. Llevas {heard} de {stars.length}.</p>
+      )}
+
       <div className="row">
-        {status === "hit" && (
-          <button className="btn btn-primary" onClick={next}>
-            {atLast ? "Ver el mensaje" : "Siguiente pista"}
+        {foundHome && active?.home && (
+          <button className="btn btn-primary" onClick={() => setFinished(true)}>
+            Ver el mensaje
           </button>
         )}
         <button className="btn btn-ghost" onClick={onBack}>
