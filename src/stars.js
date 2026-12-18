@@ -12,7 +12,7 @@ export const stars = [
     y: 28,
     size: "md",
     tag: "esta no es",
-    text: "Esta no es, pero quiero decirte que estoy orgulloso de ti. De lo que haces y de cómo sigues aunque cueste.",
+    text: "Esta no es, pero quiero decirte que estoy orgulloso de ti. De lo que haces y de cómo sigues aunque te cueste.",
   },
   {
     id: "risa",
