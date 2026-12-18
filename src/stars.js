@@ -36,7 +36,7 @@ export const stars = [
     y: 64,
     size: "sm",
     tag: "esta no es",
-    text: "Esta no es, pero cuando estás tranquila se te nota en la cara… y yo también me tranquilizo un poco.",
+    text: "Esta no es, pero tu presencia —y hasta tus gestos— me dan un poco de tranquilidad.",
   },
   {
     id: "elegir",
