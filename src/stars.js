@@ -39,12 +39,12 @@ export const stars = [
     text: "Esta no es, pero tu presencia —y hasta tus gestos— me dan un poco de tranquilidad.",
   },
   {
-    id: "elegir",
+    id: "importa",
     x: 28,
     y: 78,
     size: "sm",
     tag: "esta no es",
-    text: "Esta no es, pero gracias por elegirme en lo cotidiano. No solo en los días bonitos.",
+    text: "Esta no es, pero me gusta cómo hablas de lo que te importa, sin miedo a sonar intensa.",
   },
   {
     id: "cerca",
