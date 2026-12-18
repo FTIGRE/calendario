@@ -23,12 +23,12 @@ export const stars = [
     text: "Esta no es, pero tu risa me anima. Aunque no esté cerca, me la imagino y el día mejora.",
   },
   {
-    id: "cuidado",
+    id: "valiente",
     x: 40,
     y: 58,
     size: "md",
     tag: "esta no es",
-    text: "Esta no es, pero se me hace imposible no notar cómo cuidas: en gestos chiquitos, sin hacer show.",
+    text: "Esta no es, pero sí veo lo valiente que eres, hasta en las cosas pequeñas.",
   },
   {
     id: "calma",
