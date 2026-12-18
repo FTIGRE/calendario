@@ -478,6 +478,13 @@ h2 {
   line-height: 1;
 }
 
+.door-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
 .door-state {
   font-size: 0.68rem;
   letter-spacing: 0.08em;
