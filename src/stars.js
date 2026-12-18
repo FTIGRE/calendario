@@ -28,7 +28,7 @@ export const stars = [
     y: 58,
     size: "md",
     tag: "esta no es",
-    text: "Esta no es, pero sí veo lo valiente que eres, hasta en las cosas pequeñas.",
+    text: "Esta no es, pero sí noto cómo eres tan valiente en situaciones difíciles.",
   },
   {
     id: "calma",
