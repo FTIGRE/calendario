@@ -52,7 +52,7 @@ export const stars = [
     y: 42,
     size: "lg",
     tag: "esta no es",
-    text: "Esta no es, pero qué divertida eres: se te nota en cómo cuentas las cosas y en cómo se te escapa la risa.",
+    text: "Esta no es, pero me gusta lo divertida que eres con tus ocurrencias y tus chistes.",
   },
 ];
 
