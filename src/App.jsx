@@ -4,6 +4,7 @@ import Calendar from "./scenes/Calendar.jsx";
 import Path from "./scenes/Path.jsx";
 import Pride from "./scenes/Pride.jsx";
 import Know from "./scenes/Know.jsx";
+import Stars from "./scenes/Stars.jsx";
 
 export default function App() {
   const [scene, setScene] = useState("calendar");
@@ -31,7 +32,9 @@ export default function App() {
         {scene === "path" && <Path onBack={() => setScene("calendar")} />}
         {scene === "pride" && <Pride onBack={() => setScene("calendar")} />}
         {scene === "know" && <Know onBack={() => setScene("calendar")} />}
+        {scene === "stars" && <Stars onBack={() => setScene("calendar")} />}
       </div>
     </div>
   );
 }
+
