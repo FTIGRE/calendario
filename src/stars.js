@@ -58,7 +58,7 @@ export const stars = [
 
 export const finale = {
   tag: "esta sí",
-  text: "Esta sí: la última. No porque brille más, sino porque ya leíste las otras. Gracias por recorrerlas. Aquí estabas todo el tiempo.",
+  text: "Esta sí. Gracias por llegar hasta aquí: quería decirte las cosas que me gustan y admiro de ti.",
 };
 
 export const treasure = {
