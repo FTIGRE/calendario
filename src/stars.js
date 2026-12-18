@@ -20,7 +20,7 @@ export const stars = [
     y: 22,
     size: "sm",
     tag: "esta no es",
-    text: "Esta no es, pero tu risa me desarma. Aunque no esté cerca, me la imagino y el día se me pone más liviano.",
+    text: "Esta no es, pero tu risa me anima. Aunque no esté cerca, me la imagino y el día mejora.",
   },
   {
     id: "cuidado",
