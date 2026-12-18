@@ -47,12 +47,12 @@ export const stars = [
     text: "Esta no es, pero me gusta cómo hablas de lo que te importa, sin miedo a sonar intensa.",
   },
   {
-    id: "cerca",
+    id: "divertida",
     x: 58,
     y: 42,
     size: "lg",
     tag: "esta no es",
-    text: "Esta no es, pero aunque estemos lejos me sigues quedando cerca. En lo que pienso y en lo que cuido.",
+    text: "Esta no es, pero qué divertida eres: se te nota en cómo cuentas las cosas y en cómo se te escapa la risa.",
   },
 ];
 
