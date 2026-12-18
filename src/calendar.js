@@ -35,7 +35,6 @@ function day(iso) {
 }
 
 const later = [
-  "2026-12-17",
   "2026-12-19",
   "2026-12-20",
   "2026-12-21",
@@ -67,6 +66,13 @@ export const boxes = [
     ready: true,
   },
   {
+    id: "estrella",
+    date: "2026-12-17",
+    title: "Tu estrella",
+    scene: "stars",
+    ready: true,
+  },
+  {
     id: "cine",
     date: "2026-12-18",
     title: "18 de diciembre",
@@ -83,6 +89,3 @@ export const boxes = [
     ready: false,
   })),
 ];
-
-
-

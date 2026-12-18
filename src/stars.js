@@ -1,0 +1,67 @@
+export const intro = {
+  title: "Tu estrella",
+  lead: "Hoy no hay pistas. Toca las estrellas que quieras: cada una trae algo que necesitaba decirte.",
+  cta: "Mirar el cielo",
+};
+
+// Borrador: frases se pueden afinar.
+export const stars = [
+  {
+    id: "orgullo",
+    x: 18,
+    y: 28,
+    size: "md",
+    tag: "esta no es",
+    text: "Esta no es, pero quiero decirte que estoy orgulloso de ti. De lo que haces y de cómo sigues aunque te cueste.",
+  },
+  {
+    id: "risa",
+    x: 72,
+    y: 22,
+    size: "sm",
+    tag: "esta no es",
+    text: "Esta no es, pero tu risa me anima. Aunque no esté cerca, me la imagino y el día mejora.",
+  },
+  {
+    id: "valiente",
+    x: 40,
+    y: 58,
+    size: "md",
+    tag: "esta no es",
+    text: "Esta no es, pero sí noto cómo eres tan valiente en situaciones difíciles.",
+  },
+  {
+    id: "calma",
+    x: 84,
+    y: 64,
+    size: "sm",
+    tag: "esta no es",
+    text: "Esta no es, pero tu presencia —y hasta tus gestos— me dan un poco de tranquilidad.",
+  },
+  {
+    id: "importa",
+    x: 28,
+    y: 78,
+    size: "sm",
+    tag: "esta no es",
+    text: "Esta no es, pero me gusta cómo hablas de lo que te importa, sin miedo a sonar intensa.",
+  },
+  {
+    id: "divertida",
+    x: 58,
+    y: 42,
+    size: "lg",
+    tag: "esta no es",
+    text: "Esta no es, pero me gusta lo divertida que eres con tus ocurrencias y tus chistes.",
+  },
+];
+
+export const finale = {
+  tag: "esta sí",
+  text: "Esta sí. Gracias por llegar hasta aquí: quería decirte las cosas que me gustan y admiro de ti.",
+};
+
+export const treasure = {
+  title: "La encontré",
+  text: "Eso era todo por hoy. Solo quería decirte con calma lo que admiro de ti. Gracias por abrirlo. Que tengas una linda noche, loquita.",
+};
