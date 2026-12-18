@@ -101,9 +101,7 @@ export default function Stars({ onBack }) {
   return (
     <section className="panel">
       <h1>{intro.title}</h1>
-      <p className="lead star-clue">
-        Toca las que quieras. La última que te falte —la que sea— abre el final.
-      </p>
+      <p className="lead star-clue">Toca las que quieras.</p>
 
       <div className="starfield" role="group" aria-label="Cielo de estrellas">
         <div className="starfield-veil" aria-hidden="true" />

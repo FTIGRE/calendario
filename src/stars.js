@@ -1,6 +1,6 @@
 export const intro = {
   title: "Tu estrella",
-  lead: "Hoy no hay pistas. Toca las estrellas que quieras: cada una trae algo que necesitaba decirte. La última que abras —la que sea— abre el mensaje final.",
+  lead: "Hoy no hay pistas. Toca las estrellas que quieras: cada una trae algo que necesitaba decirte.",
   cta: "Mirar el cielo",
 };
 
