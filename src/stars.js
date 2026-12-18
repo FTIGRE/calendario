@@ -63,5 +63,5 @@ export const finale = {
 
 export const treasure = {
   title: "La encontré",
-  text: "Gracias por recorrer el cielo conmigo, aunque yo no esté ahí. Cada estrella era un pedacito de lo que siento; esta última es solo para recordarte que te veo. — yo",
+  text: "Eso era todo por hoy: un cielo para decirte, con calma, lo que admiro de ti. Gracias por abrirlo. — yo",
 };
