@@ -8,6 +8,11 @@ export default function Calendar({ onOpen }) {
 
   const open = (box) => {
     const state = boxState(box, today);
+    if (box.note && (state === "pending" || state === "open")) {
+      setNote(box.note);
+      if (state === "open" && box.scene) onOpen(box);
+      return;
+    }
     if (state === "open") {
       onOpen(box);
       return;
@@ -37,6 +42,7 @@ export default function Calendar({ onOpen }) {
               onClick={() => open(box)}
             >
               <span className="door-day">{Number(box.date.slice(-2))}</span>
+              {box.label && <span className="door-label">{box.label}</span>}
               <span className="door-state">
                 {state === "open" ? "Abrir" : state === "future" ? "Cerrada" : "Pronto"}
               </span>
