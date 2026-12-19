@@ -75,12 +75,12 @@ export const boxes = [
   {
     id: "cine",
     date: "2026-12-18",
-    title: "18 de diciembre",
-    scene: null,
-    ready: false,
+    title: "Para pasarla bien",
+    scene: "cinema",
+    ready: true,
     label: "Cine",
-    note: "Hoy es para pasarla bien: por fin cumplen algo que querían hacer desde hace tiempo, ir al cine a ver esta película.",
   },
+
   ...later.map((date) => ({
     id: `dia-${day(date)}`,
     date,
