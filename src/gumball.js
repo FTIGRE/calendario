@@ -9,22 +9,22 @@ export const capsules = [
   {
     id: "uno",
     color: "#d47a92",
-    text: "Me gusta cómo te ríes cuando algo te toma por sorpresa.",
+    text: "Tus ojos cuando me miran con cariño",
   },
   {
     id: "dos",
     color: "#e8c9a0",
-    text: "Me gusta lo valiente que eres, hasta en los días difíciles.",
+    text: "Tu sonrisa cuando hago algo que te gusta",
   },
   {
     id: "tres",
     color: "#9ad7b2",
-    text: "Me gusta lo divertida que eres con tus ocurrencias y tus chistes.",
+    text: "Tus palabras cuando me dices algo lindo",
   },
   {
     id: "cuatro",
     color: "#c9a0d4",
-    text: "Me gusta tu forma de hablar de lo que te importa.",
+    text: "Tu compañía en los días difíciles",
   },
 ];
 
