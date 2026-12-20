@@ -1466,7 +1466,7 @@ h2 {
   transition: transform 0.7s ease, opacity 0.7s ease;
 }
 
-.coin.in {
+.coin-slot .coin.in {
   transform: translate(38px, 4px) scale(0.55);
   opacity: 0;
 }

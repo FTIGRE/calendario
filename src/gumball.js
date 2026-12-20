@@ -30,5 +30,5 @@ export const capsules = [
 
 export const closing = {
   title: "Se acabaron las monedas",
-  text: "Esas cuatro son solo algunas. Hay más, pero hoy cabían en la máquina.",
+  text: "Solo son algunas cosas que me gustan, quiero descubrir nuevas y seguir disfrutando de las que ya conozco",
 };
