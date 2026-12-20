@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { capsules, closing, intro } from "../gumball";
 
 const pile = [
@@ -119,8 +120,7 @@ export default function Gumball({ onBack }) {
       <div className="gumball-play">
         <button
           type="button"
-          className={`loose-coin ${canTakeCoin ? "" : "spent"} ${drag ? "dragging" : ""}`}
-          style={drag ? { left: drag.x, top: drag.y } : undefined}
+          className={`loose-coin ${canTakeCoin ? "" : "spent"} ${drag ? "held" : ""}`}
           onPointerDown={startDrag}
           onPointerMove={moveDrag}
           onPointerUp={endDrag}
@@ -128,6 +128,15 @@ export default function Gumball({ onBack }) {
           disabled={!canTakeCoin}
           aria-label="Moneda"
         />
+        {drag &&
+          createPortal(
+            <span
+              className="loose-coin dragging"
+              style={{ left: drag.x, top: drag.y }}
+              aria-hidden="true"
+            />,
+            document.body
+          )}
 
         <div
           className={`gumball-machine ${phase} ${awaitingClose ? "done" : ""}`}

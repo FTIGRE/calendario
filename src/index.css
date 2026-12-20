@@ -1371,11 +1371,16 @@ h2 {
   cursor: grab;
 }
 
+.loose-coin.held {
+  opacity: 0.35;
+}
+
 .loose-coin.dragging {
   position: fixed;
   z-index: 40;
   margin: 0;
   transform: translate(-50%, -50%);
+  pointer-events: none;
   cursor: grabbing;
 }
 
