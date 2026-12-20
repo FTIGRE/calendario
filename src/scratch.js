@@ -34,3 +34,8 @@ export const coupon = {
   detail: "Enséñalo cuando quieras canjearlo. La golosina la eliges tú.",
   sign: "Válido cuando quieras.",
 };
+
+export const after = {
+  title: "Una cosa más",
+  text: "Porque hasta en los días cansados como hoy, verte es un alivio para el corazón.",
+};

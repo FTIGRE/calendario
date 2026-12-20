@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { coupon, intro, tickets } from "../scratch";
+import { after, coupon, intro, tickets } from "../scratch";
 
 const REVEAL_AT = 0.48;
 
@@ -125,6 +125,7 @@ export default function Scratch({ onBack }) {
   const [started, setStarted] = useState(false);
   const [opened, setOpened] = useState(() => new Set());
   const [showCoupon, setShowCoupon] = useState(false);
+  const [showAfter, setShowAfter] = useState(false);
 
   const reveal = (id) => {
     setOpened((prev) => {
@@ -152,6 +153,26 @@ export default function Scratch({ onBack }) {
     );
   }
 
+  if (showAfter) {
+    return (
+      <section className="panel">
+        <p className="eyebrow">después del cupón</p>
+        <h1>{after.title}</h1>
+        <article className="reading know-closing">
+          <p>{after.text}</p>
+        </article>
+        <div className="row">
+          <button className="btn btn-ghost" onClick={() => setShowAfter(false)}>
+            Volver al cupón
+          </button>
+          <button className="btn btn-ghost" onClick={onBack}>
+            Volver al calendario
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   if (showCoupon) {
     return (
       <section className="panel">
@@ -164,6 +185,9 @@ export default function Scratch({ onBack }) {
           <p className="coupon-sign">{coupon.sign}</p>
         </article>
         <div className="row">
+          <button className="btn btn-primary" onClick={() => setShowAfter(true)}>
+            Seguir
+          </button>
           <button className="btn btn-ghost" onClick={() => setShowCoupon(false)}>
             Volver a los boletos
           </button>
