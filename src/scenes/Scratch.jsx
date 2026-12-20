@@ -205,7 +205,7 @@ export default function Scratch({ onBack }) {
     <section className="panel">
       <p className="eyebrow">19 de diciembre</p>
       <h1>{intro.title}</h1>
-      <p className="lead">Rasca con el dedo o el mouse. El orden es 1, 2 y 3.</p>
+      <p className="lead">Rasca para ganar</p>
 
       <div className="scratch-row">
         {tickets.map((ticket, index) => {
