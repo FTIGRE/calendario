@@ -1387,7 +1387,7 @@ h2 {
   width: 28%;
   height: 42%;
   border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent);
   transform: rotate(-18deg);
   pointer-events: none;
   z-index: 2;

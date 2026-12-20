@@ -12,6 +12,9 @@ const pile = [
   { color: "#c9a0d4", left: "36%", top: "24%", size: 36 },
   { color: "#f08a5a", left: "54%", top: "22%", size: 34 },
   { color: "#7ec8e8", left: "48%", top: "52%", size: 32 },
+  { color: "#f0c14a", left: "22%", top: "30%", size: 30 },
+  { color: "#e85d6a", left: "70%", top: "32%", size: 28 },
+  { color: "#5ec4a0", left: "58%", top: "68%", size: 30 },
 ];
 
 export default function Gumball({ onBack }) {
