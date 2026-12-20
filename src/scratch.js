@@ -31,7 +31,7 @@ export const tickets = [
 export const coupon = {
   title: "Cupón de golosina",
   line: "Vale por una golosina a tu elección.",
-  detail: "Enséñalo cuando quieras canjearlo. La golosina la eliges tú.",
+  detail: "Escoge la que más te guste loquita e iremos por una.",
   sign: "Válido cuando quieras.",
 };
 
