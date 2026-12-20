@@ -10,14 +10,14 @@ export const tickets = [
     number: 1,
     prize: false,
     revealTitle: "Sigue intentando",
-    revealText: "Este no traía nada. A veces el primero solo abre el juego.",
+    revealText: "Tranquila aún puedes ganar algo",
   },
   {
     id: "dos",
     number: 2,
     prize: false,
     revealTitle: "Casi…",
-    revealText: "Tampoco. Tranquila: el que importa viene después.",
+    revealText: "Aún te queda uno más, pacencia",
   },
   {
     id: "tres",
