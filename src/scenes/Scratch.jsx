@@ -93,11 +93,11 @@ function ScratchTicket({ ticket, locked, revealed, onReveal }) {
         <small>{locked ? "Espera" : revealed ? "Listo" : "Sin rascar"}</small>
       </header>
       <div className="scratch-face">
-        <div className="scratch-under">
+        <div className={`scratch-under ${revealed ? "" : "hidden"}`}>
           <p className="scratch-under-title">{ticket.revealTitle}</p>
           <p>{ticket.revealText}</p>
         </div>
-        {!revealed && (
+        {!revealed && !locked && (
           <canvas
             ref={canvasRef}
             className="scratch-foil"
@@ -108,7 +108,14 @@ function ScratchTicket({ ticket, locked, revealed, onReveal }) {
             onPointerCancel={end}
           />
         )}
-        {locked && <div className="scratch-lock">Primero rasca el anterior</div>}
+        {locked && (
+          <>
+            <div className="scratch-foil scratch-foil-wait" aria-hidden="true">
+              RASCA AQUÍ
+            </div>
+            <div className="scratch-lock">Primero rasca el anterior</div>
+          </>
+        )}
       </div>
     </article>
   );
@@ -192,7 +199,7 @@ export default function Scratch({ onBack }) {
         })}
       </div>
 
-      {!won && <p className="hint">Los dos primeros no traen premio. Sigue.</p>}
+      {!won && <p className="hint">Rasca el boleto que esté libre.</p>}
       {won && <p className="hint">Ya puedes cobrar tu cupón.</p>}
 
       <div className="row">

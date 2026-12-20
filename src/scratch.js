@@ -1,6 +1,6 @@
 export const intro = {
   title: "Rasca y gana",
-  lead: "Hoy hay tres boletos. Rasca cada uno despacio. Los dos primeros no traen premio; el último sí.",
+  lead: "Hoy hay tres boletos. Rasca cada uno despacio, en orden.",
   cta: "Ver los boletos",
 };
 

@@ -1258,6 +1258,10 @@ h2 {
   text-align: center;
 }
 
+.scratch-under.hidden {
+  visibility: hidden;
+}
+
 .scratch-under-title {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.45rem;
@@ -1281,6 +1285,17 @@ h2 {
   height: 100%;
   touch-action: none;
   cursor: grab;
+}
+
+.scratch-foil-wait {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d4b48a, #e8c9a0 45%, #c9a36e);
+  color: rgba(58, 20, 32, 0.35);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  pointer-events: none;
 }
 
 .scratch-ticket.locked {
