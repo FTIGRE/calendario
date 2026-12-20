@@ -32,5 +32,5 @@ export const coupon = {
   title: "Cupón de golosina",
   line: "Vale por una golosina a tu elección.",
   detail: "Enséñalo cuando quieras canjearlo. La golosina la eliges tú.",
-  sign: "Válido hoy. — yo",
+  sign: "Válido cuando quieras.",
 };
