@@ -1,6 +1,19 @@
 import { useState } from "react";
 import { capsules, closing, intro } from "../gumball";
 
+const pile = [
+  { color: "#e85d6a", left: "18%", top: "58%", size: 38 },
+  { color: "#f0c14a", left: "34%", top: "62%", size: 42 },
+  { color: "#5ec4a0", left: "52%", top: "58%", size: 40 },
+  { color: "#6aa7e8", left: "68%", top: "60%", size: 36 },
+  { color: "#d47a92", left: "26%", top: "42%", size: 40 },
+  { color: "#e8c9a0", left: "44%", top: "40%", size: 44 },
+  { color: "#9ad7b2", left: "62%", top: "44%", size: 38 },
+  { color: "#c9a0d4", left: "36%", top: "24%", size: 36 },
+  { color: "#f08a5a", left: "54%", top: "22%", size: 34 },
+  { color: "#7ec8e8", left: "48%", top: "52%", size: 32 },
+];
+
 export default function Gumball({ onBack }) {
   const [started, setStarted] = useState(false);
   const [phase, setPhase] = useState("idle"); // idle | coin | drop | open
@@ -11,12 +24,13 @@ export default function Gumball({ onBack }) {
   const current = capsules[index];
   const busy = phase === "coin" || phase === "drop";
   const capsuleReady = phase === "open";
+  const left = capsules.length - index - (capsuleReady ? 1 : 0);
 
   const insertCoin = () => {
     if (!started || busy || capsuleReady || finished) return;
     setPhase("coin");
-    window.setTimeout(() => setPhase("drop"), 700);
-    window.setTimeout(() => setPhase("open"), 1400);
+    window.setTimeout(() => setPhase("drop"), 750);
+    window.setTimeout(() => setPhase("open"), 1500);
   };
 
   const openCapsule = () => {
@@ -80,21 +94,26 @@ export default function Gumball({ onBack }) {
       </p>
 
       <div className={`gumball-machine ${phase}`}>
+        <div className="globe-cap" aria-hidden="true" />
         <div className="gumball-globe" aria-hidden="true">
-          {capsules.map((item, i) => (
+          <div className="globe-shine" />
+          {pile.slice(0, Math.max(left + 4, 4)).map((ball, i) => (
             <span
-              key={item.id}
+              key={`${ball.color}-${i}`}
               className="gumball"
               style={{
-                background: item.color,
-                left: `${18 + (i % 2) * 38}%`,
-                top: `${22 + Math.floor(i / 2) * 28}%`,
-                opacity: i < index || (i === index && capsuleReady) ? 0.25 : 1,
+                background: `radial-gradient(circle at 32% 28%, #fff8, ${ball.color} 42%, #0005)`,
+                left: ball.left,
+                top: ball.top,
+                width: ball.size,
+                height: ball.size,
               }}
             />
           ))}
+          <div className="globe-collar" />
         </div>
         <div className="gumball-body">
+          <div className="body-plate" aria-hidden="true" />
           <button
             type="button"
             className="coin-slot"
@@ -102,10 +121,13 @@ export default function Gumball({ onBack }) {
             disabled={busy || capsuleReady}
             aria-label="Poner una moneda"
           >
-            <span className={`coin ${phase === "coin" || phase === "drop" || capsuleReady ? "in" : ""}`} />
+            <span className={`coin ${phase !== "idle" ? "in" : ""}`} />
             <span className="slot" />
+            <span className={`crank ${phase === "coin" || phase === "drop" ? "turn" : ""}`} />
           </button>
+          <div className="gumball-chute" aria-hidden="true" />
           <div className="gumball-tray">
+            <span className="tray-flap" aria-hidden="true" />
             {capsuleReady && current && (
               <button
                 type="button"
@@ -116,6 +138,10 @@ export default function Gumball({ onBack }) {
               />
             )}
           </div>
+        </div>
+        <div className="gumball-feet" aria-hidden="true">
+          <span />
+          <span />
         </div>
       </div>
 
