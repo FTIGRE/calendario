@@ -100,7 +100,7 @@ export default function Gumball({ onBack }) {
         <div className="globe-cap" aria-hidden="true" />
         <div className="gumball-globe" aria-hidden="true">
           <div className="globe-shine" />
-          {pile.slice(0, Math.max(left + 4, 4)).map((ball, i) => (
+          {pile.slice(0, Math.max(pile.length - (capsules.length - left), 6)).map((ball, i) => (
             <span
               key={`${ball.color}-${i}`}
               className="gumball"
