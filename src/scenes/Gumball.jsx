@@ -90,11 +90,7 @@ export default function Gumball({ onBack }) {
   return (
     <section className="panel">
       <h1>{intro.title}</h1>
-      <p className="lead">
-        {capsuleReady
-          ? "Salió una. Tócala para abrirla."
-          : "Pon una moneda para que salga la siguiente."}
-      </p>
+      <p className="lead">{intro.lead}</p>
 
       <div className={`gumball-machine ${phase}`}>
         <div className="globe-cap" aria-hidden="true" />

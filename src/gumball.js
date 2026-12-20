@@ -1,6 +1,6 @@
 export const intro = {
   title: "Máquina de chicles",
-  lead: "Hoy hay una máquina. Pon una moneda y sale una cápsula. Adentro va algo que me gusta de ti.",
+  lead: "Toma una moneda y averigua algunas cosas que me gustan de ti",
   cta: "Ver la máquina",
 };
 
