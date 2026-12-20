@@ -1,6 +1,6 @@
 # Para ti
 
-Página estática en React (Vite) para GitHub Pages: un calendario. Cada cajita se abre según la fecha del dispositivo. El 14 tiene el camino, el 15 una carta de orgullo, el 16 el mapa de lo que ya sabes de ella, el 17 el juego de encontrar su estrella, el 18 la sala de cine y el 19 el rasca y gana; las demás esperan contenido en `src/calendar.js`.
+Página estática en React (Vite) para GitHub Pages: un calendario. Cada cajita se abre según la fecha del dispositivo. El 14 tiene el camino, el 15 una carta de orgullo, el 16 el mapa de lo que ya sabes de ella, el 17 el juego de encontrar su estrella, el 18 la sala de cine, el 19 el rasca y gana y el 20 la máquina de chicles; las demás esperan contenido en `src/calendar.js`.
 
 ## Personalizar
 

@@ -35,7 +35,6 @@ function day(iso) {
 }
 
 const later = [
-  "2026-12-20",
   "2026-12-21",
   "2026-12-22",
   "2026-12-23",
@@ -86,6 +85,14 @@ export const boxes = [
     scene: "scratch",
     ready: true,
     label: "Rasca",
+  },
+  {
+    id: "chicles",
+    date: "2026-12-20",
+    title: "Máquina de chicles",
+    scene: "gumball",
+    ready: true,
+    label: "Chicles",
   },
   ...later.map((date) => ({
     id: `dia-${day(date)}`,
