@@ -1415,7 +1415,7 @@ h2 {
   transform: translate(-50%, -50%);
 }
 
-.gumball-machine.coin .gumball,
+.gumball-machine.insert .gumball,
 .gumball-machine.drop .gumball {
   animation: gumball-shake 0.4s ease;
 }
@@ -1454,7 +1454,7 @@ h2 {
   padding: 10px 0 8px;
 }
 
-.coin {
+.coin-slot .coin {
   width: 26px;
   height: 26px;
   border-radius: 50%;

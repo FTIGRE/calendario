@@ -25,13 +25,13 @@ export default function Gumball({ onBack }) {
   const [finished, setFinished] = useState(false);
 
   const current = capsules[index];
-  const busy = phase === "coin" || phase === "drop";
+  const busy = phase === "insert" || phase === "drop";
   const capsuleReady = phase === "open";
   const left = capsules.length - index - (capsuleReady ? 1 : 0);
 
   const insertCoin = () => {
     if (!started || busy || capsuleReady || finished) return;
-    setPhase("coin");
+    setPhase("insert");
     window.setTimeout(() => setPhase("drop"), 750);
     window.setTimeout(() => setPhase("open"), 1500);
   };
@@ -126,7 +126,7 @@ export default function Gumball({ onBack }) {
           >
             <span className={`coin ${phase !== "idle" ? "in" : ""}`} />
             <span className="slot" />
-            <span className={`crank ${phase === "coin" || phase === "drop" ? "turn" : ""}`} />
+            <span className={`crank ${phase === "insert" || phase === "drop" ? "turn" : ""}`} />
           </button>
           <div className="gumball-chute" aria-hidden="true" />
           <div className="gumball-tray">
