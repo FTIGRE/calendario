@@ -1428,8 +1428,8 @@ h2 {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 18px;
-  height: 118px;
+  top: 12px;
+  height: 136px;
   border-radius: 10px 10px 4px 4px;
   background:
     radial-gradient(circle at 50% 30%, rgba(255, 220, 180, 0.18), transparent 48%),
@@ -1442,7 +1442,7 @@ h2 {
 .musicbox-plate {
   position: absolute;
   left: 50%;
-  bottom: 10px;
+  bottom: 8px;
   width: 64%;
   height: 22px;
   transform: translateX(-50%);
@@ -1454,10 +1454,10 @@ h2 {
 .musicbox-dancer {
   position: absolute;
   left: 50%;
-  bottom: 28px;
-  width: 44px;
-  height: 78px;
-  margin-left: -22px;
+  bottom: 18px;
+  width: 48px;
+  height: 88px;
+  margin-left: -24px;
   transform: scale(0.7);
   opacity: 0;
   transition: opacity 0.55s ease 0.25s, transform 0.55s ease 0.25s;
@@ -1485,25 +1485,25 @@ h2 {
 
 .dancer-skirt {
   bottom: 0;
-  width: 42px;
-  height: 32px;
+  width: 46px;
+  height: 36px;
   border-radius: 50% 50% 42% 42%;
   background: linear-gradient(180deg, #f0c4d0, #b4516c 70%, #8f3b55);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 .dancer-torso {
-  bottom: 28px;
-  width: 16px;
-  height: 24px;
+  bottom: 30px;
+  width: 17px;
+  height: 26px;
   border-radius: 7px;
   background: linear-gradient(180deg, #f4d8b4, #c9896a);
 }
 
 .dancer-head {
-  bottom: 50px;
-  width: 15px;
-  height: 15px;
+  bottom: 54px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #f3d7bf;
   box-shadow: 0 -3px 0 3px #3a2418;
@@ -1514,7 +1514,7 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 96px;
+  height: 72px;
   border-radius: 12px 12px 16px 16px;
   background:
     linear-gradient(180deg, #5f3526 0%, #3a2018 55%, #24140f 100%);
@@ -1525,7 +1525,7 @@ h2 {
   z-index: 5;
   display: grid;
   place-items: center;
-  padding: 14px 16px 16px;
+  padding: 10px 16px 14px;
 }
 
 .musicbox-inlay {
@@ -1561,7 +1561,7 @@ h2 {
 .musicbox-crank {
   position: absolute;
   right: 8px;
-  bottom: 78px;
+  bottom: 58px;
   width: 78px;
   height: 78px;
   border: 0;
