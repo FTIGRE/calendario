@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { intro, turns } from "../musicbox";
-import { playMusicPhrase, unlockMusicBox } from "../musicboxAudio";
+import { playMusicPhrase, playWindTick, unlockMusicBox } from "../musicboxAudio";
 
 function shortestDelta(from, to) {
   let delta = to - from;
@@ -13,6 +13,7 @@ export default function MusicBox({ onBack }) {
   const crankRef = useRef(null);
   const lastAngle = useRef(null);
   const wound = useRef(0);
+  const tickAt = useRef(0);
 
   const [started, setStarted] = useState(false);
   const [turn, setTurn] = useState(0);
@@ -42,13 +43,13 @@ export default function MusicBox({ onBack }) {
       window.setTimeout(() => {
         setDone(true);
         setBusy(false);
-      }, Math.max(duration, 900));
+      }, Math.max(duration, 1200));
     } else {
       window.setTimeout(() => {
         setTurn((value) => value + 1);
         setProgress(0);
         setBusy(false);
-      }, Math.max(duration * 0.35, 500));
+      }, Math.max(duration, 900));
     }
   };
 
@@ -68,6 +69,7 @@ export default function MusicBox({ onBack }) {
     lastAngle.current = angleFromEvent(event);
     target.setPointerCapture(pointerId);
     setWinding(true);
+    tickAt.current = wound.current;
     void unlockMusicBox();
   };
 
@@ -77,12 +79,16 @@ export default function MusicBox({ onBack }) {
     const delta = shortestDelta(lastAngle.current, angle);
     lastAngle.current = angle;
 
-    // Solo cuenta girar en el sentido de las agujas del reloj.
     if (delta <= 0) return;
 
     setCrankAngle((value) => value + (delta * 180) / Math.PI);
     wound.current = Math.min(Math.PI * 2, wound.current + delta);
     setProgress(wound.current / (Math.PI * 2));
+
+    if (wound.current - tickAt.current > Math.PI / 7) {
+      tickAt.current = wound.current;
+      playWindTick();
+    }
 
     if (wound.current >= Math.PI * 2) {
       setWinding(false);
@@ -137,22 +143,61 @@ export default function MusicBox({ onBack }) {
       </p>
 
       <div className={`musicbox-stage ${opened ? "open" : ""} ${busy ? "playing" : ""}`}>
+        {busy && (
+          <div className="musicbox-notes" aria-hidden="true">
+            <span>♪</span>
+            <span>♫</span>
+            <span>♪</span>
+          </div>
+        )}
+
         <div className="musicbox-body">
+          <span className="musicbox-foot left" />
+          <span className="musicbox-foot right" />
+          <span className="musicbox-corner bl" />
+          <span className="musicbox-corner br" />
+
           <div className="musicbox-lid">
             <span className="musicbox-hinge" />
+            <span className="musicbox-mirror" />
+            <span className="musicbox-corner tl" />
+            <span className="musicbox-corner tr" />
           </div>
+
           <div className="musicbox-inner">
+            <div className="musicbox-velvet" />
+            <div className={`musicbox-cylinder ${busy ? "spin" : ""}`}>
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="musicbox-comb">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
             <div className={`musicbox-dancer ${opened ? "spin" : ""}`} aria-hidden="true">
               <span className="dancer-skirt" />
               <span className="dancer-arm left" />
               <span className="dancer-arm right" />
               <span className="dancer-torso" />
               <span className="dancer-head" />
+              <span className="dancer-bun" />
             </div>
-            <div className="musicbox-plate" />
+            <div className={`musicbox-plate ${busy || opened ? "spin" : ""}`} />
           </div>
+
           <div className="musicbox-front">
-            <div className="musicbox-inlay" />
+            <div className="musicbox-inlay">
+              <span className="musicbox-lock" />
+            </div>
             <div className="musicbox-progress" aria-hidden="true">
               <span style={{ width: `${Math.round(progress * 100)}%` }} />
             </div>
