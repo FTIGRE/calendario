@@ -1356,15 +1356,106 @@ h2 {
   position: relative;
   display: grid;
   place-items: end center;
-  min-height: 340px;
-  margin: 10px 0 8px;
-  padding-top: 56px;
+  min-height: 380px;
+  margin: 10px 0 18px;
+  padding-top: 64px;
+}
+
+.musicbox-notes {
+  position: absolute;
+  inset: 8px 18% auto;
+  height: 70px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.musicbox-notes span {
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.15rem;
+  opacity: 0;
+  animation: musicbox-note-float 2.8s ease-in-out infinite;
+}
+
+.musicbox-notes span:nth-child(1) {
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.musicbox-notes span:nth-child(2) {
+  left: 48%;
+  animation-delay: 0.7s;
+}
+
+.musicbox-notes span:nth-child(3) {
+  left: 74%;
+  animation-delay: 1.3s;
 }
 
 .musicbox-body {
   position: relative;
-  width: min(250px, 76vw);
-  height: 210px;
+  width: min(268px, 78vw);
+  height: 236px;
+}
+
+.musicbox-foot {
+  position: absolute;
+  bottom: -8px;
+  width: 28px;
+  height: 12px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #d8b27a, #8a6238);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.28);
+  z-index: 1;
+}
+
+.musicbox-foot.left {
+  left: 16px;
+}
+
+.musicbox-foot.right {
+  right: 16px;
+}
+
+.musicbox-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(232, 201, 160, 0.72);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.musicbox-corner.tl {
+  left: 8px;
+  top: 8px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 4px 0 0 0;
+}
+
+.musicbox-corner.tr {
+  right: 8px;
+  top: 8px;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 4px 0 0;
+}
+
+.musicbox-corner.bl {
+  left: 6px;
+  bottom: 8px;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 4px;
+}
+
+.musicbox-corner.br {
+  right: 6px;
+  bottom: 8px;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 4px 0;
 }
 
 .musicbox-lid {
@@ -1372,10 +1463,15 @@ h2 {
   left: 3%;
   right: 3%;
   top: 0;
-  height: 122px;
+  height: 176px;
   border-radius: 14px 14px 10px 10px;
   background:
-    linear-gradient(160deg, #7a4632 0%, #4a281c 52%, #2f1810 100%);
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 220, 180, 0.05) 0 2px,
+      transparent 2px 9px
+    ),
+    linear-gradient(160deg, #8a5138 0%, #4a281c 52%, #2f1810 100%);
   border: 1px solid rgba(232, 201, 160, 0.34);
   box-shadow:
     inset 0 1px 0 rgba(255, 230, 200, 0.2),
@@ -1386,14 +1482,21 @@ h2 {
   z-index: 6;
 }
 
-.musicbox-lid::before {
-  content: "";
+.musicbox-mirror {
   position: absolute;
-  inset: 16% 20%;
+  left: 22%;
+  right: 22%;
+  top: 18%;
+  height: 52%;
   border-radius: 50%;
-  border: 1px solid rgba(232, 201, 160, 0.4);
+  border: 2px solid rgba(232, 201, 160, 0.62);
   background:
-    radial-gradient(circle at 40% 35%, rgba(255, 220, 170, 0.22), transparent 55%);
+    radial-gradient(circle at 38% 32%, rgba(255, 248, 236, 0.55), transparent 42%),
+    radial-gradient(circle at 68% 72%, rgba(120, 90, 70, 0.28), transparent 52%),
+    linear-gradient(160deg, #efe2d2, #b7a08c);
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.22),
+    0 0 0 3px rgba(80, 48, 32, 0.28);
 }
 
 .musicbox-lid::after {
@@ -1404,7 +1507,7 @@ h2 {
   bottom: 8px;
   height: 3px;
   border-radius: 999px;
-  background: rgba(232, 201, 160, 0.22);
+  background: rgba(232, 201, 160, 0.28);
 }
 
 .musicbox-hinge {
@@ -1428,36 +1531,126 @@ h2 {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 12px;
-  height: 136px;
+  top: 10px;
+  height: 168px;
   border-radius: 10px 10px 4px 4px;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(255, 220, 180, 0.18), transparent 48%),
-    linear-gradient(180deg, #3a241c, #1a100e);
   overflow: visible;
   z-index: 2;
   box-shadow: inset 0 0 0 1px rgba(232, 201, 160, 0.12);
 }
 
+.musicbox-velvet {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 190, 180, 0.16), transparent 46%),
+    linear-gradient(180deg, #5a2430, #2a1218 70%, #1a0c10);
+}
+
+.musicbox-cylinder {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 10px;
+  height: 18px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #c9a06a 0 3px,
+      #8a6238 3px 8px
+    );
+  box-shadow: inset 0 1px 2px rgba(255, 230, 190, 0.25);
+  opacity: 0.35;
+}
+
+.musicbox-stage.open .musicbox-cylinder,
+.musicbox-stage.playing .musicbox-cylinder {
+  opacity: 0.9;
+}
+
+.musicbox-cylinder.spin {
+  animation: cylinder-roll 1.4s linear infinite;
+}
+
+.musicbox-cylinder span {
+  position: absolute;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f2dfb2;
+}
+
+.musicbox-cylinder span:nth-child(1) { left: 12%; }
+.musicbox-cylinder span:nth-child(2) { left: 26%; top: 10px; }
+.musicbox-cylinder span:nth-child(3) { left: 40%; }
+.musicbox-cylinder span:nth-child(4) { left: 55%; top: 9px; }
+.musicbox-cylinder span:nth-child(5) { left: 70%; }
+.musicbox-cylinder span:nth-child(6) { left: 84%; top: 10px; }
+
+.musicbox-comb {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 30px;
+  height: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  opacity: 0;
+}
+
+.musicbox-stage.open .musicbox-comb {
+  opacity: 0.85;
+}
+
+.musicbox-comb span {
+  width: 3px;
+  height: 10px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #f0d7a8, #a8844a);
+}
+
 .musicbox-plate {
   position: absolute;
-  left: 50%;
+  left: 18%;
   bottom: 8px;
   width: 64%;
   height: 22px;
-  transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #e0bc86, #8a6238 70%);
-  box-shadow: inset 0 0 0 2px rgba(255, 230, 190, 0.2);
+  background:
+    radial-gradient(circle at 50% 40%, #e8c792, #8a6238 70%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 230, 190, 0.22),
+    0 0 0 3px rgba(90, 58, 32, 0.35);
+}
+
+.musicbox-plate::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(255, 236, 196, 0.7);
+  opacity: 0;
+}
+
+.musicbox-plate.spin::after {
+  opacity: 1;
 }
 
 .musicbox-dancer {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  width: 48px;
-  height: 88px;
-  margin-left: -24px;
+  bottom: 28px;
+  width: 64px;
+  height: 112px;
+  margin-left: -32px;
   transform: scale(0.7);
   opacity: 0;
   transition: opacity 0.55s ease 0.25s, transform 0.55s ease 0.25s;
@@ -1472,7 +1665,7 @@ h2 {
 }
 
 .musicbox-dancer.spin {
-  animation: dancer-spin 4.8s linear infinite;
+  animation: dancer-sway 3.2s ease-in-out infinite;
 }
 
 .dancer-skirt,
@@ -1486,44 +1679,55 @@ h2 {
 
 .dancer-skirt {
   bottom: 0;
-  width: 52px;
-  height: 38px;
+  width: 58px;
+  height: 44px;
   border-radius: 50% 50% 42% 42%;
-  background: linear-gradient(180deg, #f0c4d0, #b4516c 70%, #8f3b55);
+  background: linear-gradient(180deg, #f4cdd8, #c45d78 68%, #8f3b55);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 .dancer-torso {
-  bottom: 32px;
-  width: 18px;
-  height: 28px;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #f4d8b4, #c9896a);
+  bottom: 38px;
+  width: 20px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f7dfc0, #d09a78);
 }
 
 .dancer-arm {
-  bottom: 42px;
-  width: 22px;
-  height: 5px;
+  bottom: 50px;
+  width: 26px;
+  height: 6px;
   border-radius: 999px;
-  background: #e8c9a0;
+  background: #f0d2a8;
 }
 
 .dancer-arm.left {
-  transform: translateX(-100%) rotate(-28deg);
+  transform: translateX(-100%) rotate(-32deg);
 }
 
 .dancer-arm.right {
-  transform: translateX(0%) rotate(28deg);
+  transform: translateX(0%) rotate(32deg);
 }
 
 .dancer-head {
-  bottom: 58px;
-  width: 17px;
-  height: 17px;
+  bottom: 68px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #f3d7bf;
-  box-shadow: 0 -3px 0 3px #3a2418;
+  background: #f6decc;
+  box-shadow: 0 -4px 0 3px #3a2418;
+}
+
+.dancer-bun {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #3a2418;
 }
 
 .musicbox-front {
@@ -1531,10 +1735,15 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 72px;
+  height: 64px;
   border-radius: 12px 12px 16px 16px;
   background:
-    linear-gradient(180deg, #5f3526 0%, #3a2018 55%, #24140f 100%);
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 220, 180, 0.04) 0 2px,
+      transparent 2px 10px
+    ),
+    linear-gradient(180deg, #6a3a28 0%, #3a2018 55%, #24140f 100%);
   border: 1px solid rgba(232, 201, 160, 0.26);
   box-shadow:
     inset 0 1px 0 rgba(255, 230, 200, 0.12),
@@ -1546,6 +1755,7 @@ h2 {
 }
 
 .musicbox-inlay {
+  position: relative;
   width: 74%;
   height: 46%;
   border-radius: 8px;
@@ -1553,6 +1763,19 @@ h2 {
   background:
     linear-gradient(135deg, rgba(232, 201, 160, 0.12), transparent 55%),
     #2c1913;
+}
+
+.musicbox-lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff3d8, #d4a45e 60%, #8a6238);
+  box-shadow: inset 0 0 0 1px rgba(80, 50, 20, 0.3);
 }
 
 .musicbox-progress {
@@ -1661,12 +1884,31 @@ h2 {
   color: var(--cream);
 }
 
-@keyframes dancer-spin {
+@keyframes dancer-sway {
+  0%,
+  100% {
+    transform: scale(1) rotate(-6deg);
+  }
+  50% {
+    transform: scale(1) rotate(6deg);
+  }
+}
+
+@keyframes plate-spin {
   from {
-    transform: scale(1) rotate(0deg);
+    transform: rotate(0deg);
   }
   to {
-    transform: scale(1) rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cylinder-roll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 0;
   }
 }
 
@@ -1677,6 +1919,20 @@ h2 {
   }
   50% {
     transform: translateY(-1px);
+  }
+}
+
+@keyframes musicbox-note-float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
   }
 }
 
@@ -2051,11 +2307,12 @@ h2 {
   }
 
   .musicbox-stage {
-    min-height: 280px;
+    min-height: 300px;
   }
 
   .musicbox-body {
-    width: min(220px, 72vw);
+    width: min(230px, 74vw);
+    height: 210px;
   }
 
   .musicbox-crank {
