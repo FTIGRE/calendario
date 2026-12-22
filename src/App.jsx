@@ -8,6 +8,7 @@ import Stars from "./scenes/Stars.jsx";
 import Cinema from "./scenes/Cinema.jsx";
 import Scratch from "./scenes/Scratch.jsx";
 import Gumball from "./scenes/Gumball.jsx";
+import MusicBox from "./scenes/MusicBox.jsx";
 
 export default function App() {
   const [scene, setScene] = useState("calendar");
@@ -39,6 +40,7 @@ export default function App() {
         {scene === "cinema" && <Cinema onBack={() => setScene("calendar")} />}
         {scene === "scratch" && <Scratch onBack={() => setScene("calendar")} />}
         {scene === "gumball" && <Gumball onBack={() => setScene("calendar")} />}
+        {scene === "musicbox" && <MusicBox onBack={() => setScene("calendar")} />}
       </div>
     </div>
   );
