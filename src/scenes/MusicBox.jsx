@@ -144,6 +144,8 @@ export default function MusicBox({ onBack }) {
           <div className="musicbox-inner">
             <div className={`musicbox-dancer ${opened ? "spin" : ""}`} aria-hidden="true">
               <span className="dancer-skirt" />
+              <span className="dancer-arm left" />
+              <span className="dancer-arm right" />
               <span className="dancer-torso" />
               <span className="dancer-head" />
             </div>
