@@ -1947,6 +1947,115 @@ h2 {
   }
 }
 
+.moment-panel .lead {
+  min-height: 1.5em;
+}
+
+.polaroid {
+  display: block;
+  width: min(280px, 78vw);
+  margin: 18px auto 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.polaroid-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.15;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.polaroid.flipped .polaroid-inner {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 18px;
+  border-radius: 4px;
+  background: #f4efe6;
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  backface-visibility: hidden;
+}
+
+.polaroid-face.back {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background:
+    linear-gradient(160deg, #f7f1e8, #e7dccb);
+}
+
+.polaroid-face.front {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face img {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 2px;
+  background: #ddd;
+}
+
+.polaroid-caption {
+  margin-top: 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  color: #5a4638;
+  text-align: center;
+}
+
+.polaroid-mark {
+  font-size: 2rem;
+  color: #b4516c;
+}
+
+.polaroid-back-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  color: #6a5344;
+}
+
+.polaroid.ready {
+  cursor: default;
+}
+
+.moment-hint {
+  text-align: center;
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.moment-note {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 122, 146, 0.45);
+  background: rgba(212, 122, 146, 0.1);
+  animation: musicbox-fade 0.55s ease;
+}
+
+.moment-note p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--cream);
+  text-align: center;
+}
+
 .gumball-play {
   display: flex;
   align-items: flex-end;
@@ -2319,6 +2428,10 @@ h2 {
     right: 0;
     width: 70px;
     height: 70px;
+  }
+
+  .polaroid {
+    width: min(240px, 74vw);
   }
 }
 
