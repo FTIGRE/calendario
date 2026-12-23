@@ -34,7 +34,7 @@ function day(iso) {
   return Number(iso.slice(-2));
 }
 
-const later = ["2026-12-22", "2026-12-23", "2026-12-24"];
+const later = ["2026-12-23", "2026-12-24"];
 
 export const boxes = [
   {
@@ -96,6 +96,14 @@ export const boxes = [
     scene: "musicbox",
     ready: true,
     label: "Caja",
+  },
+  {
+    id: "momento",
+    date: "2026-12-22",
+    title: "Un momento lindo",
+    scene: "moment",
+    ready: true,
+    label: "Foto",
   },
   ...later.map((date) => ({
     id: `dia-${day(date)}`,
