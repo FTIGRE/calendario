@@ -55,8 +55,11 @@ export default function Moment({ onBack }) {
             <span className="polaroid-back-text">Para ti</span>
           </span>
           <span className="polaroid-face front">
-            <img src={photo} alt="Un momento juntos" />
-            <span className="polaroid-caption">nosotros</span>
+            <span className="polaroid-photo">
+              <img src={photo} alt="Un momento juntos" />
+              <span className="polaroid-shine" aria-hidden="true" />
+            </span>
+            <span className="polaroid-caption">un rato juntos</span>
           </span>
         </span>
       </button>
