@@ -2099,6 +2099,44 @@ h2 {
   text-align: center;
 }
 
+.maze-panel .lead {
+  min-height: 1.5em;
+}
+
+.maze-canvas {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 13 / 11;
+  margin: 12px auto;
+  border-radius: 16px;
+  touch-action: none;
+  cursor: grab;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.28);
+}
+
+.maze-canvas.lit {
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 160, 0.35),
+    0 16px 28px rgba(0, 0, 0, 0.28);
+}
+
+.maze-note {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 122, 146, 0.45);
+  background: rgba(212, 122, 146, 0.1);
+  animation: musicbox-fade 0.55s ease;
+}
+
+.maze-note p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--cream);
+  text-align: center;
+}
+
 .gumball-play {
   display: flex;
   align-items: flex-end;
@@ -2475,6 +2513,10 @@ h2 {
 
   .polaroid {
     width: min(240px, 74vw);
+  }
+
+  .maze-canvas {
+    width: 100%;
   }
 }
 
