@@ -2110,7 +2110,10 @@ h2 {
   margin: 12px auto 10px;
   border-radius: 18px;
   background: #120c12;
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(196, 59, 76, 0.35),
+    0 0 0 3px rgba(232, 201, 160, 0.16),
+    0 16px 28px rgba(0, 0, 0, 0.28);
 }
 
 .maze-view.lit {
