@@ -8,6 +8,12 @@ export const closing = {
   text: "Llegaste al centro. Quédate un ratito, que me gusta tenerte cerca",
 };
 
+export const lightNotes = {
+  1: "Te dejé esta luz para que no camines sola",
+  2: "Cada paso contigo a tu lado me gusta más",
+  3: "Ya casi llegamos sigue a mi lado",
+};
+
 export const maze = [
   "#########",
   "#S.1....#",

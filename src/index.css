@@ -2161,6 +2161,16 @@ h2 {
   text-align: center;
 }
 
+.maze-light-note {
+  margin: 4px auto 10px;
+  max-width: min(460px, 100%);
+  min-height: 3.4em;
+}
+
+.maze-light-note.is-empty {
+  visibility: hidden;
+}
+
 .gumball-play {
   display: flex;
   align-items: flex-end;

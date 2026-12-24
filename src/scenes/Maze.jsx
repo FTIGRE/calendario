@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { closing, intro, maze } from "../maze";
+import { closing, intro, lightNotes, maze } from "../maze";
 
 const rows = maze.length;
 const cols = maze[0].length;
@@ -520,6 +520,7 @@ export default function Maze({ onBack }) {
   const [done, setDone] = useState(false);
   const [showClosing, setShowClosing] = useState(false);
   const [hint, setHint] = useState("");
+  const [note, setNote] = useState("");
 
   useEffect(() => {
     if (!started) return undefined;
@@ -555,6 +556,7 @@ export default function Maze({ onBack }) {
       if (light.x === here.x && light.y === here.y && !collected.current.has(light.id)) {
         collected.current.add(light.id);
         setFound(collected.current.size);
+        setNote(lightNotes[light.id] || "");
       }
     });
 
@@ -665,6 +667,12 @@ export default function Maze({ onBack }) {
       </p>
 
       <canvas ref={canvasRef} className={`maze-view ${done ? "lit" : ""}`} />
+
+      {!done && (
+        <article className={`maze-note maze-light-note ${note ? "" : "is-empty"}`}>
+          <p>{note || "\u00a0"}</p>
+        </article>
+      )}
 
       {!done && (
         <div className="maze-controls">
