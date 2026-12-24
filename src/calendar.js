@@ -30,12 +30,6 @@ export function boxState(box, today = localDateKey()) {
   return "open";
 }
 
-function day(iso) {
-  return Number(iso.slice(-2));
-}
-
-const later = ["2026-12-24"];
-
 export const boxes = [
   {
     id: "camino",
@@ -113,11 +107,12 @@ export const boxes = [
     ready: true,
     label: "Laberinto",
   },
-  ...later.map((date) => ({
-    id: `dia-${day(date)}`,
-    date,
-    title: `${day(date)} de diciembre`,
-    scene: null,
-    ready: false,
-  })),
+  {
+    id: "arbol",
+    date: "2026-12-24",
+    title: "El árbol",
+    scene: "tree",
+    ready: true,
+    label: "Árbol",
+  },
 ];
