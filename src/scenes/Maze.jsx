@@ -669,7 +669,10 @@ export default function Maze({ onBack }) {
       <canvas ref={canvasRef} className={`maze-view ${done ? "lit" : ""}`} />
 
       {!done && (
-        <article className={`maze-note maze-light-note ${note ? "" : "is-empty"}`}>
+        <article
+          key={note || "empty"}
+          className={`maze-note maze-light-note ${note ? "is-fresh" : "is-empty"}`}
+        >
           <p>{note || "\u00a0"}</p>
         </article>
       )}
