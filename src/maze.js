@@ -1,6 +1,6 @@
 export const intro = {
   title: "Laberinto",
-  lead: "Guía la lucecita por el laberinto y recoge las otras luces en el camino",
+  lead: "Camina por el laberinto y recoge las luces en el camino",
   cta: "Entrar al laberinto",
 };
 
