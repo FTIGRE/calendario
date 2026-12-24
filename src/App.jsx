@@ -10,6 +10,7 @@ import Scratch from "./scenes/Scratch.jsx";
 import Gumball from "./scenes/Gumball.jsx";
 import MusicBox from "./scenes/MusicBox.jsx";
 import Moment from "./scenes/Moment.jsx";
+import Maze from "./scenes/Maze.jsx";
 
 export default function App() {
   const [scene, setScene] = useState("calendar");
@@ -43,6 +44,7 @@ export default function App() {
         {scene === "gumball" && <Gumball onBack={() => setScene("calendar")} />}
         {scene === "musicbox" && <MusicBox onBack={() => setScene("calendar")} />}
         {scene === "moment" && <Moment onBack={() => setScene("calendar")} />}
+        {scene === "maze" && <Maze onBack={() => setScene("calendar")} />}
       </div>
     </div>
   );

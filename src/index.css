@@ -2099,6 +2099,78 @@ h2 {
   text-align: center;
 }
 
+.maze-panel .lead {
+  min-height: 1.5em;
+}
+
+.maze-view {
+  display: block;
+  width: min(460px, 100%);
+  aspect-ratio: 4 / 3;
+  margin: 12px auto 10px;
+  border-radius: 18px;
+  background: #120c12;
+  box-shadow:
+    0 0 0 1px rgba(196, 59, 76, 0.35),
+    0 0 0 3px rgba(232, 201, 160, 0.16),
+    0 16px 28px rgba(0, 0, 0, 0.28);
+}
+
+.maze-view.lit {
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 160, 0.35),
+    0 16px 28px rgba(0, 0, 0, 0.28);
+}
+
+.maze-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 58px);
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.maze-controls button {
+  width: 58px;
+  height: 48px;
+  border: 1px solid rgba(232, 201, 160, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 247, 240, 0.06);
+  color: var(--cream);
+  font-size: 1.25rem;
+}
+
+.maze-controls .maze-backstep {
+  grid-column: 2;
+}
+
+.maze-note {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 122, 146, 0.45);
+  background: rgba(212, 122, 146, 0.1);
+  animation: musicbox-fade 0.55s ease;
+}
+
+.maze-note p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--cream);
+  text-align: center;
+}
+
+.maze-light-note {
+  margin: 4px auto 10px;
+  max-width: min(460px, 100%);
+  min-height: 3.4em;
+}
+
+.maze-light-note.is-empty {
+  visibility: hidden;
+}
+
 .gumball-play {
   display: flex;
   align-items: flex-end;
@@ -2475,6 +2547,10 @@ h2 {
 
   .polaroid {
     width: min(240px, 74vw);
+  }
+
+  .maze-view {
+    width: 100%;
   }
 }
 
