@@ -10,7 +10,7 @@ export const closing = {
 
 export const lightNotes = {
   1: "Te dejé esta luz para que no camines sola",
-  2: "Cada paso contigo a tu lado me gusta más",
+  2: "Cada paso contigo a mi lado me gusta más",
   3: "Ya casi llegamos sigue a mi lado",
 };
 
