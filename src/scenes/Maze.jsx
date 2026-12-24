@@ -57,10 +57,12 @@ function castRay(px, py, angle) {
     }
     if (cellAt(mapX, mapY) === "#") {
       const dist = side === 0 ? sideX - deltaX : sideY - deltaY;
-      return { dist: Math.max(dist, 0.0001), side };
+      let wallX = side === 0 ? py + dist * dirY : px + dist * dirX;
+      wallX -= Math.floor(wallX);
+      return { dist: Math.max(dist, 0.0001), side, wallX, mapX, mapY };
     }
   }
-  return { dist: 32, side: 0 };
+  return { dist: 32, side: 0, wallX: 0, mapX: 0, mapY: 0 };
 }
 
 function hasLineOfSight(px, py, tx, ty) {
@@ -74,21 +76,57 @@ function hasLineOfSight(px, py, tx, ty) {
   return true;
 }
 
+function drawFloorAndCeiling(ctx, width, height, horizon, pose, lit) {
+  const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, lit ? "#4a3044" : "#241820");
+  sky.addColorStop(1, lit ? "#2c1c28" : "#140e14");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, horizon);
+
+  for (let i = 0; i < 28; i += 1) {
+    const sx = (i * 97 + Math.floor(pose.angle * 40)) % width;
+    const sy = (i * 53) % Math.max(12, Math.floor(horizon - 8));
+    ctx.fillStyle = i % 4 === 0 ? "rgba(255, 236, 200, 0.85)" : "rgba(232, 201, 160, 0.35)";
+    ctx.fillRect(sx, sy, i % 5 === 0 ? 2 : 1, i % 5 === 0 ? 2 : 1);
+  }
+
+  const fov = Math.PI / 3;
+  const dirX = Math.cos(pose.angle);
+  const dirY = Math.sin(pose.angle);
+  const planeX = Math.cos(pose.angle + Math.PI / 2) * Math.tan(fov / 2);
+  const planeY = Math.sin(pose.angle + Math.PI / 2) * Math.tan(fov / 2);
+
+  for (let y = Math.floor(horizon) + 1; y < height - 1; y += 1) {
+    const row = y - horizon;
+    const dist = height / (2 * row);
+    const stepX = (dist * 2 * planeX) / width;
+    const stepY = (dist * 2 * planeY) / width;
+    let floorX = pose.x + dist * (dirX - planeX);
+    let floorY = pose.y + dist * (dirY - planeY);
+    const fog = Math.max(0.28, 1 - dist / 8);
+
+    for (let x = 0; x < width; x += 1) {
+      const tileX = Math.floor(floorX * 2);
+      const tileY = Math.floor(floorY * 2);
+      const checker = (tileX + tileY) % 2 === 0;
+      const petal = (tileX * 3 + tileY * 5) % 13 === 0;
+      ctx.fillStyle = petal
+        ? `rgb(${Math.floor(138 * fog)}, ${Math.floor(74 * fog)}, ${Math.floor(92 * fog)})`
+        : checker
+          ? `rgb(${Math.floor(96 * fog)}, ${Math.floor(58 * fog)}, ${Math.floor(46 * fog)})`
+          : `rgb(${Math.floor(72 * fog)}, ${Math.floor(42 * fog)}, ${Math.floor(36 * fog)})`;
+      ctx.fillRect(x, y, 1, 1);
+      floorX += stepX;
+      floorY += stepY;
+    }
+  }
+}
+
 function drawView(ctx, width, height, pose, collected, lit) {
   width = Math.floor(width);
   height = Math.floor(height);
   const horizon = height * 0.48;
-  const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-  sky.addColorStop(0, lit ? "#3a2438" : "#1a1018");
-  sky.addColorStop(1, lit ? "#2a1824" : "#120c12");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, width, horizon);
-
-  const floor = ctx.createLinearGradient(0, horizon, 0, height);
-  floor.addColorStop(0, lit ? "#3a241c" : "#241610");
-  floor.addColorStop(1, "#120c0a");
-  ctx.fillStyle = floor;
-  ctx.fillRect(0, horizon, width, height - horizon);
+  drawFloorAndCeiling(ctx, width, height, horizon, pose, lit);
 
   const fov = Math.PI / 3;
   const zBuffer = new Array(width);
@@ -101,14 +139,27 @@ function drawView(ctx, width, height, pose, collected, lit) {
     zBuffer[x] = dist;
     const wallH = Math.min(height * 1.4, height / dist);
     const top = horizon - wallH / 2;
-    const fog = Math.max(0.18, 1 - dist / 7.5);
-    const sideShade = hit.side === 1 ? 0.72 : 1;
-    const warm = Math.floor((92 + fog * 110) * sideShade);
-    ctx.fillStyle = `rgb(${warm + 36}, ${Math.floor(warm * 0.58)}, ${Math.floor(warm * 0.38)})`;
+    const fog = Math.max(0.2, 1 - dist / 7.2);
+    const sideShade = hit.side === 1 ? 0.74 : 1;
+    const brick = Math.floor(hit.wallX * 6);
+    const row = Math.floor(((0.5 - (horizon - top) / wallH) * 8 + 8) % 2);
+    const mortar = hit.wallX * 6 - brick < 0.08 || Math.abs(((horizon - top) / wallH) * 8 % 1 - 0.5) > 0.46;
+    const warm = Math.floor((78 + fog * 118) * sideShade * (mortar ? 0.72 : 1) * (brick % 2 === row ? 1 : 0.92));
+    ctx.fillStyle = `rgb(${warm + 42}, ${Math.floor(warm * 0.56)}, ${Math.floor(warm * 0.4)})`;
     ctx.fillRect(x, top, 1, wallH);
-    if (x % 18 === 0) {
-      ctx.fillStyle = `rgba(40, 18, 12, ${0.18 * fog})`;
-      ctx.fillRect(x, top, 1, wallH);
+
+    const trim = Math.max(2, wallH * 0.045);
+    ctx.fillStyle = `rgba(232, 201, 160, ${0.28 + fog * 0.35})`;
+    ctx.fillRect(x, top, 1, trim);
+    ctx.fillRect(x, top + wallH - trim, 1, trim);
+
+    const vine = (hit.mapX * 5 + hit.mapY * 3) % 3 === 0 && hit.wallX > 0.47 && hit.wallX < 0.53;
+    if (vine) {
+      ctx.fillStyle = `rgba(126, 168, 118, ${0.55 + fog * 0.3})`;
+      ctx.fillRect(x, top + wallH * 0.22, 1, wallH * 0.38);
+      ctx.fillStyle = `rgba(232, 150, 168, ${0.7 + fog * 0.2})`;
+      ctx.fillRect(x, top + wallH * 0.3, 1, Math.max(2, wallH * 0.05));
+      ctx.fillRect(x, top + wallH * 0.46, 1, Math.max(2, wallH * 0.04));
     }
   }
 
@@ -142,24 +193,33 @@ function drawView(ctx, width, height, pose, collected, lit) {
       const left = Math.floor(screenX - size / 2);
       const top = Math.floor(horizon - size * 0.15);
 
-      for (let sx = 0; sx < size; sx += 1) {
-        const col = left + sx;
-        if (col < 0 || col >= width || sprite.dist > zBuffer[col]) continue;
-        const t = sx / size;
-        const glow = sprite.kind === "goal" ? "212, 122, 146" : "255, 236, 196";
-        const alpha = Math.max(0, 1 - Math.abs(t - 0.5) * 2.1);
-        ctx.fillStyle = `rgba(${glow}, ${0.15 + alpha * 0.75})`;
-        ctx.fillRect(col, top + size * 0.25, 1, size * 0.55);
+      const lanternW = Math.max(10, size * 0.28);
+      const lanternH = Math.max(16, size * 0.42);
+      const lanternTop = horizon - lanternH * 0.2;
+      const mid = Math.floor(screenX);
+      if (mid >= 0 && mid < width && sprite.dist <= zBuffer[mid]) {
+        ctx.fillStyle = sprite.kind === "goal" ? "#b4516c" : "#8a5a38";
+        ctx.fillRect(screenX - lanternW / 2, lanternTop, lanternW, lanternH);
+        ctx.fillStyle = sprite.kind === "goal" ? "#f4d0da" : "#ffe7b0";
+        ctx.fillRect(screenX - lanternW * 0.28, lanternTop + lanternH * 0.22, lanternW * 0.56, lanternH * 0.46);
+        ctx.fillStyle = "#e8c9a0";
+        ctx.fillRect(screenX - 1, lanternTop - lanternH * 0.18, 2, lanternH * 0.18);
       }
 
       ctx.beginPath();
-      ctx.fillStyle = sprite.kind === "goal" ? "#d47a92" : "#fff4dc";
+      ctx.fillStyle = sprite.kind === "goal" ? "#f0c4d0" : "#fff4dc";
       ctx.shadowColor = sprite.kind === "goal" ? "#d47a92" : "#ffe7b0";
-      ctx.shadowBlur = 16;
-      ctx.arc(screenX, horizon + size * 0.05, Math.max(3, size * 0.12), 0, Math.PI * 2);
+      ctx.shadowBlur = 18;
+      ctx.arc(screenX, lanternTop + lanternH * 0.44, Math.max(3, size * 0.07), 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
     });
+
+  const vignette = ctx.createRadialGradient(width / 2, height / 2, width * 0.2, width / 2, height / 2, width * 0.72);
+  vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
+  vignette.addColorStop(1, "rgba(8, 4, 8, 0.38)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, width, height);
 
   if (lit) {
     const glow = ctx.createRadialGradient(width / 2, height * 0.52, 8, width / 2, height * 0.52, width * 0.48);
