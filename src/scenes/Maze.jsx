@@ -162,11 +162,19 @@ function drawView(ctx, width, height, pose, collected, lit) {
     });
 
   if (lit) {
-    const glow = ctx.createRadialGradient(width / 2, horizon, 10, width / 2, horizon, width * 0.55);
-    glow.addColorStop(0, "rgba(255, 214, 170, 0.42)");
-    glow.addColorStop(1, "rgba(255, 214, 170, 0)");
+    const glow = ctx.createRadialGradient(width / 2, height * 0.52, 8, width / 2, height * 0.52, width * 0.48);
+    glow.addColorStop(0, "rgba(255, 228, 196, 0.92)");
+    glow.addColorStop(0.35, "rgba(212, 122, 146, 0.38)");
+    glow.addColorStop(1, "rgba(40, 16, 24, 0.15)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
+    ctx.beginPath();
+    ctx.fillStyle = "#fff4dc";
+    ctx.shadowColor = "#ffd7a8";
+    ctx.shadowBlur = 28;
+    ctx.arc(width / 2, height * 0.5, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
   }
 }
 
