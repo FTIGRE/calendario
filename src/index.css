@@ -2612,6 +2612,17 @@ h2 {
   width: min(380px, 100%);
   aspect-ratio: 320 / 420;
   margin: 8px auto 6px;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 160, 0.18),
+    0 16px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tree-stage.is-lit {
+  box-shadow:
+    0 0 0 1px rgba(232, 201, 160, 0.34),
+    0 0 28px rgba(255, 206, 140, 0.16),
+    0 16px 28px rgba(0, 0, 0, 0.28);
 }
 
 .tree-art {
@@ -2718,6 +2729,7 @@ h2 {
   line-height: 1.45;
   color: var(--cream);
   text-align: center;
+  text-wrap: balance;
 }
 
 @keyframes tree-light-on {
