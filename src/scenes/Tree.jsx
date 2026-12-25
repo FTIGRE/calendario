@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { closing, intro, lights } from "../tree";
 
 function Star({ lit }) {
@@ -33,8 +33,18 @@ export default function Tree({ onBack }) {
   const [started, setStarted] = useState(false);
   const [lit, setLit] = useState(() => new Set());
   const [showClosing, setShowClosing] = useState(false);
+  const noteRef = useRef(null);
 
   const allLit = lit.size === lights.length;
+
+  useEffect(() => {
+    if (!showClosing) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    noteRef.current?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }, [showClosing]);
 
   const turnOn = (id) => {
     if (lit.has(id) || allLit) return;
@@ -64,7 +74,7 @@ export default function Tree({ onBack }) {
   }
 
   return (
-    <section className="panel tree-panel">
+    <section className={`panel tree-panel ${showClosing ? "is-closing" : ""}`}>
       <p className="eyebrow">24 de diciembre</p>
       <h1>{intro.title}</h1>
       <p className="lead">
@@ -198,7 +208,7 @@ export default function Tree({ onBack }) {
         )}
 
         {showClosing && (
-          <article className="tree-note">
+          <article className="tree-note" ref={noteRef}>
             <p>{closing.text}</p>
           </article>
         )}

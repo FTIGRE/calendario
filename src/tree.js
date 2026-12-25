@@ -5,7 +5,7 @@ export const intro = {
 };
 
 export const closing = {
-  text: "Que esta noche te encuentre cerca, loquita",
+  text: "Que esta navidad sea muy bonita, espero que todos tus sueños se cumplan y seas feliz siempre, te quiero, feliz navidad 🫶",
 };
 
 export const lights = [

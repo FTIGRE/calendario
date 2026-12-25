@@ -2618,6 +2618,19 @@ h2 {
     0 16px 28px rgba(0, 0, 0, 0.28);
 }
 
+.tree-panel.is-closing h1 {
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  margin-bottom: 6px;
+}
+
+.tree-panel.is-closing .tree-stage {
+  width: min(300px, 86%);
+}
+
+.tree-panel.is-closing .row {
+  margin-top: 14px;
+}
+
 .tree-stage.is-lit {
   box-shadow:
     0 0 0 1px rgba(232, 201, 160, 0.34),
@@ -2714,7 +2727,7 @@ h2 {
 
 .tree-note {
   margin: 14px auto 0;
-  max-width: min(460px, 100%);
+  max-width: min(540px, 100%);
   padding: 16px 18px;
   border-radius: 16px;
   border: 1px solid rgba(232, 201, 160, 0.55);
@@ -2755,6 +2768,12 @@ h2 {
   100% {
     transform: translateX(-50%) scale(1);
     filter: drop-shadow(0 0 14px rgba(255, 220, 140, 0.9));
+  }
+}
+
+@media (max-width: 640px) {
+  .tree-panel.is-closing .tree-stage {
+    width: min(280px, 82%);
   }
 }
 
